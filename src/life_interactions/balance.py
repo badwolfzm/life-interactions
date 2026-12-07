@@ -8,6 +8,7 @@ parameter, and the report says so.
 from __future__ import annotations
 
 import json
+import math
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -44,8 +45,30 @@ class Balance:
     warnings: list[str] = field(default_factory=list)
 
 
+def positive_finite(value: float, name: str) -> float:
+    """Reject invalid physical quantities, including bool, NaN and infinity."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError(f"{name} must be a positive finite number")
+    if not math.isfinite(value) or value <= 0:
+        raise ValueError(f"{name} must be a positive finite number")
+    return value
+
+
+def fraction(value: float, name: str) -> float:
+    value = positive_finite(value, name)
+    if value > 1:
+        raise ValueError(f"{name} must not exceed 1")
+    return value
+
+
 def formula_mass(formula: dict[str, float]) -> float:
-    return sum(M[el] * n for el, n in formula.items())
+    if not isinstance(formula, dict) or not formula:
+        raise ValueError("biomass formula must be a nonempty mapping")
+    for el, n in formula.items():
+        if el not in M:
+            raise ValueError(f"unsupported biomass element {el}")
+        positive_finite(n, f"formula coefficient for {el}")
+    return positive_finite(sum(M[el] * n for el, n in formula.items()), "formula mass")
 
 
 def load_routes(path: Path = DEFAULT_ROUTES) -> tuple[dict, list[dict]]:
@@ -55,8 +78,12 @@ def load_routes(path: Path = DEFAULT_ROUTES) -> tuple[dict, list[dict]]:
 
 def balance(route: dict, reference: dict, biomass_kg: float = 1.0) -> Balance:
     """Energy, carbon, nitrogen and hydrogen balance for producing biomass_kg of dry biomass."""
+    positive_finite(biomass_kg, "biomass_kg")
+    positive_finite(reference["energy_kj_per_g"], "biomass energy per gram")
     formula = reference["formula"]
     mass_per_mol = formula_mass(formula)
+    if not {"C", "N"}.issubset(formula):
+        raise ValueError("biomass formula must contain C and N")
     carbon_fraction = M["C"] * formula["C"] / mass_per_mol
     nitrogen_fraction = M["N"] * formula["N"] / mass_per_mol
 
@@ -67,8 +94,10 @@ def balance(route: dict, reference: dict, biomass_kg: float = 1.0) -> Balance:
 
     warnings: list[str] = []
     if route["energy_source"] == "electricity":
-        yield_g = route["biomass_yield_g_per_g_h2"]
-        eff_el = route["electrolysis_efficiency"]
+        yield_g = positive_finite(route["biomass_yield_g_per_g_h2"], "biomass yield")
+        eff_el = fraction(route["electrolysis_efficiency"], "electrolysis efficiency")
+        if yield_g * reference["energy_kj_per_g"] * 1000 > H2_LHV_KJ_PER_KG:
+            raise ValueError("biomass energy exceeds hydrogen energy on the model's LHV basis")
         h2_kg = biomass_kg / yield_g  # yield is g biomass per g H2, so kg H2 = kg biomass / yield
         h2_chemical_kj = h2_kg * H2_LHV_KJ_PER_KG
         energy_input_kj = h2_chemical_kj / eff_el
@@ -87,7 +116,7 @@ def balance(route: dict, reference: dict, biomass_kg: float = 1.0) -> Balance:
             "Ammonia or nitrogen-fixation energy for the nitrogen source is not modelled."
         )
     elif route["energy_source"] == "solar":
-        eff = route["solar_to_biomass_efficiency"]
+        eff = fraction(route["solar_to_biomass_efficiency"], "solar efficiency")
         energy_input_kj = biomass_energy_kj / eff
         solar_kj = energy_input_kj
         electricity_kwh = None
@@ -101,6 +130,15 @@ def balance(route: dict, reference: dict, biomass_kg: float = 1.0) -> Balance:
         )
     else:
         raise ValueError(f"unknown energy_source {route['energy_source']!r} in {route['id']}")
+
+    for name, value in {
+        "energy input": energy_input_kj, "biomass energy": biomass_energy_kj,
+        "CO2": co2_kg, "nitrogen": nitrogen_g, "efficiency": energy_efficiency,
+        "electricity": electricity_kwh, "solar": solar_kj, "hydrogen": h2_kg,
+        "water": water_kg, "oxygen": o2_produced_kg,
+    }.items():
+        if value is not None:
+            positive_finite(value, name)
 
     if energy_efficiency > 1:
         raise ValueError(f"{route['id']}: energy efficiency above 100%, check parameters")
@@ -130,3 +168,28 @@ def find_route(routes: list[dict], route_id: str) -> dict:
         if r["id"] == route_id:
             return r
     raise KeyError(f"no route with id {route_id!r}")
+
+
+def validate_routes(reference: dict, routes: list[dict]) -> list[str]:
+    """Check model inputs and outputs; this is not experimental validation."""
+    problems: list[str] = []
+    seen: set[str] = set()
+    for route in routes:
+        route_id = route.get("id", "")
+        if not isinstance(route_id, str) or not route_id.strip():
+            problems.append("route has missing or invalid id")
+            continue
+        if route_id in seen:
+            problems.append(f"duplicate route id {route_id}")
+        seen.add(route_id)
+        if route.get("confidence") not in {"low", "medium", "high"}:
+            problems.append(f"{route_id}: invalid confidence")
+        if not isinstance(route.get("source"), str) or not route["source"].strip():
+            problems.append(f"{route_id}: missing source")
+        try:
+            balance(route, reference)
+        except (ValueError, KeyError, TypeError, OverflowError) as exc:
+            problems.append(f"{route_id}: {exc}")
+    if not routes:
+        problems.append("no routes")
+    return problems
