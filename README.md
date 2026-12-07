@@ -10,15 +10,27 @@ A data-backed table of core biochemical reactions in living cells, recording for
 
 ## Scope
 
-"Every known interaction" is not achievable in one table. This version covers 12 core
-reactions across energy capture (glycolysis, fermentation, respiration, methanogenesis,
-photosynthesis), biosynthesis (protein, DNA), nitrogen handling (urea cycle, nitrogen fixation)
-and the energy currency (ATP). It is designed to grow: add an entry to `data/reactions.json`
-and run `python -m life_interactions check`.
+"Every known interaction" is not achievable in one table. The current version covers 27 entries:
 
-Not yet covered: lipid and carbohydrate storage, the full TCA cycle as separate steps,
-nitrification and other chemolithotrophy, sulfur and iron metabolism, signalling, and
-ecological interactions between organisms.
+- **Energy capture:** glycolysis, lactic and alcoholic fermentation, aerobic respiration of
+  glucose, palmitate oxidation, methanogenesis, photosynthesis.
+- **TCA cycle:** all 8 steps from pyruvate dehydrogenase to malate dehydrogenase, plus a summary
+  of 10 ATP per acetyl-CoA.
+- **Storage:** glycogen synthesis and breakdown, triacylglycerol breakdown and assembly, and
+  palmitate synthesis.
+- **Biosynthesis and nitrogen:** protein and DNA synthesis, the urea cycle, nitrogen fixation.
+- **Energy currency:** ATP hydrolysis.
+
+It is designed to grow: add an entry to `data/reactions.json` and run
+`python -m life_interactions check`.
+
+Not yet covered: the electron transport chain as separate complexes, the pentose phosphate
+pathway, gluconeogenesis, amino acid and nucleotide synthesis pathways, nitrification and other
+chemolithotrophy, sulfur and iron metabolism, signalling, and ecological interactions between
+organisms.
+
+Pathway kinds: `pathway_step` is one enzymatic step, with its own dG0' and no efficiency.
+`pathway_summary` is a net result for a whole pathway.
 
 ## Definitions
 

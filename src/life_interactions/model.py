@@ -10,7 +10,7 @@ from pathlib import Path
 # equivalents into energy. The in-cell value is larger (about -50 to -60).
 ATP_KJ_STANDARD = 30.5
 
-KINDS = {"catabolic", "anabolic", "photosynthetic", "cofactor"}
+KINDS = {"catabolic", "anabolic", "photosynthetic", "cofactor", "pathway_step", "pathway_summary"}
 CONFIDENCE = {"high", "medium", "low"}
 
 DEFAULT_PATH = Path(__file__).resolve().parents[2] / "data" / "reactions.json"

@@ -47,6 +47,40 @@ class ReactionTableTests(unittest.TestCase):
             self.assertTrue(r.needs, r.id)
             self.assertTrue(r.waste, r.id)
 
+    def test_tca_cycle_has_all_eight_steps_and_yields_10_atp(self):
+        steps = [
+            "pyruvate_dehydrogenase", "citrate_synthase", "aconitase",
+            "isocitrate_dehydrogenase", "alpha_ketoglutarate_dehydrogenase",
+            "succinyl_coa_synthetase", "succinate_dehydrogenase",
+            "fumarase", "malate_dehydrogenase",
+        ]
+        for sid in steps:
+            self.assertEqual(find(self.reactions, sid).kind, "pathway_step", sid)
+        summary = find(self.reactions, "tca_cycle_per_acetyl_coa")
+        self.assertEqual(summary.atp_equiv, 10)
+        self.assertIsNone(summary.efficiency)
+
+    def test_tca_pathway_steps_have_no_efficiency(self):
+        for r in self.reactions:
+            if r.kind == "pathway_step":
+                self.assertIsNone(r.efficiency, r.id)
+
+    def test_aconitase_is_uphill_and_malate_dehydrogenase_is_uphill(self):
+        self.assertGreater(find(self.reactions, "aconitase").dG_kj, 0)
+        self.assertGreater(find(self.reactions, "malate_dehydrogenase").dG_kj, 0)
+
+    def test_glycogen_synthesis_costs_atp_and_breakdown_costs_none(self):
+        self.assertLess(find(self.reactions, "glycogen_synthesis").atp_equiv, 0)
+        self.assertEqual(find(self.reactions, "glycogenolysis").atp_equiv, 0)
+
+    def test_fatty_acid_synthesis_costs_7_atp(self):
+        fas = find(self.reactions, "fatty_acid_synthesis_palmitate")
+        self.assertEqual(fas.atp_equiv, -7)
+        self.assertIn("NADPH", fas.needs)
+
+    def test_triacylglycerol_assembly_pays_two_per_fatty_acid(self):
+        self.assertEqual(find(self.reactions, "triacylglycerol_assembly").atp_equiv, -6)
+
 
 if __name__ == "__main__":
     unittest.main()
