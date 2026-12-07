@@ -34,7 +34,13 @@ Pathway kinds: `pathway_step` is one enzymatic step, with its own dG0' and no ef
 step that supplies energy, such as electrolysis.
 
 Added in the latest version: the electron transport chain (NADH and FADH2), Knallgas
-hydrogen oxidation, water electrolysis, and the Calvin cycle (per 3 CO2).
+hydrogen oxidation, water electrolysis, and the Calvin cycle (per 3 CO2). Latest additions:
+the pentose phosphate pathway (oxidative and non-oxidative phases) and net acetogenesis by the
+Wood-Ljungdahl pathway (4 H2 + 2 CO2 to acetate).
+
+The Wood-Ljungdahl entry is a net summary. Its individual enzymatic steps are not listed.
+The pentose phosphate entries are not given free-energy values, because I did not source
+reliable ones.
 
 ## Mass and energy balance (`routes.json`, `balance.py`)
 

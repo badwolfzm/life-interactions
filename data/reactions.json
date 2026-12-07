@@ -428,6 +428,45 @@
       "confidence": "high",
       "source": "Berg, Tymoczko, Stryer, Biochemistry; Nelson and Cox, Lehninger Principles of Biochemistry",
       "notes": "Per 3 CO2 fixed: 3 ATP and 2 NADPH per CO2. The NADPH cost in ATP-equivalents is not counted here. Rubisco also reacts with O2 (photorespiration), which wastes energy and carbon."
+    },
+    {
+      "id": "ppp_oxidative_phase",
+      "name": "Pentose phosphate pathway, oxidative phase (glucose-6-P to ribulose-5-P, per glucose-6-P)",
+      "equation": "glucose-6-phosphate + 2 NADP+ + H2O -> ribulose-5-phosphate + CO2 + 2 NADPH + 2 H+",
+      "kind": "pathway_summary",
+      "dG_kj": null,
+      "atp_equiv": 0,
+      "needs": ["glucose-6-phosphate", "NADP+", "H2O", "glucose-6-phosphate dehydrogenase", "6-phosphogluconate dehydrogenase"],
+      "waste": ["CO2", "2 NADPH (the main product; spent in biosynthesis, worth about 2 ATP-equivalents in the cell but not counted here)"],
+      "confidence": "medium",
+      "source": "Berg, Tymoczko, Stryer, Biochemistry; Nelson and Cox, Lehninger Principles of Biochemistry",
+      "notes": "Makes NADPH, not ATP. It is the main NADPH source for fatty acid synthesis. The overall dG is strongly favourable, but no value is entered here because I did not source a reliable one."
+    },
+    {
+      "id": "ppp_non_oxidative_phase",
+      "name": "Pentose phosphate pathway, non-oxidative phase (transketolase and transaldolase)",
+      "equation": "ribulose-5-P <-> ribose-5-P, xylulose-5-P, and C3-C7 sugar phosphates (reversible)",
+      "kind": "pathway_step",
+      "dG_kj": null,
+      "atp_equiv": 0,
+      "needs": ["ribulose-5-phosphate", "transketolase (TPP)", "transaldolase"],
+      "waste": ["none (interconverts sugars)"],
+      "confidence": "medium",
+      "source": "Berg, Tymoczko, Stryer, Biochemistry",
+      "notes": "Interconverts pentoses and C3-C7 sugars. It supplies ribose-5-phosphate for nucleotide synthesis and returns glycolytic intermediates when NADPH demand is low."
+    },
+    {
+      "id": "wood_ljungdahl_net",
+      "name": "Wood-Ljungdahl (acetyl-CoA) pathway, net autotrophic acetogenesis (CO2 + H2 to acetate)",
+      "equation": "4 H2 + 2 CO2 -> acetate + 2 H2O",
+      "kind": "catabolic",
+      "dG_kj": -95,
+      "atp_equiv": 0.5,
+      "needs": ["H2", "CO2", "Ni-Fe carbon monoxide dehydrogenase / acetyl-CoA synthase", "tetrahydrofolate", "cobalamin", "ATP synthase or Rnf complex"],
+      "waste": ["acetate", "H2O"],
+      "confidence": "low",
+      "source": "dG0' of about -95 kJ/mol for 4 H2 + 2 CO2 -> acetate + 2 H2O (Thauer, Jungermann and Decker 1977, Bacteriological Reviews). ATP yield of about 0.5 from the acetogen bioenergetics literature (Schuchmann and Muller 2014)",
+      "notes": "The ATP yield is a rough estimate and varies by organism. It is much smaller than the glucose yields, so acetogens grow slowly. The pathway fixes CO2 without the Calvin cycle, and it is oxygen-sensitive."
     }
   ]
 }
