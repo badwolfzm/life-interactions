@@ -41,9 +41,10 @@ class ArithmeticTests(unittest.TestCase):
         # H2 chemical energy = 4 * 120,000 kJ = 480,000 kJ. Electricity = 480,000 / 0.5 = 960,000 kJ.
         b = balance(TEST_ELECTRIC_ROUTE, TEST_REFERENCE, 1.0)
         self.assertAlmostEqual(b.h2_kg, 4.0, places=9)
-        self.assertAlmostEqual(b.energy_input_kj, 960_000, places=3)
-        self.assertAlmostEqual(b.electricity_kwh, 960_000 / 3600, places=6)
-        self.assertAlmostEqual(b.energy_efficiency, 20_000 / 960_000, places=9)
+        expected_kj = 4 * H2_LHV_KJ_PER_KG / 0.5
+        self.assertAlmostEqual(b.energy_input_kj, expected_kj, places=3)
+        self.assertAlmostEqual(b.electricity_kwh, expected_kj / 3600, places=6)
+        self.assertAlmostEqual(b.energy_efficiency, 20_000 / expected_kj, places=9)
 
     def test_solar_arithmetic_with_fixture(self):
         b = balance(TEST_SOLAR_ROUTE, TEST_REFERENCE, 1.0)
@@ -70,7 +71,7 @@ class ArithmeticTests(unittest.TestCase):
         self.assertAlmostEqual(b.water_kg, WATER_G_PER_G_H2 * b.h2_kg, places=9)
 
     def test_h2_heating_value_is_the_one_used(self):
-        self.assertEqual(H2_LHV_KJ_PER_KG, 120_000)
+        self.assertEqual(H2_LHV_KJ_PER_KG, 120_100)
 
 
 class MissingParameterTests(unittest.TestCase):

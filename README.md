@@ -9,7 +9,8 @@ biomass routes.
 - `cited`: a source was located and the value matches it. The source is named in the entry.
 - `low`: a source exists but is secondary, or the value is derived or contested.
 - `unverified`: no source was found. These values were written from memory and are not
-  checked. Several removed values are listed under "Removed" below.
+  checked. Values for which no source could be found were removed, and the known limits
+  section lists them.
 
 Route parameters that need a measured value are left null, so those routes refuse to compute.
 Do not use the table for decisions until the `unverified` entries are checked.
@@ -88,11 +89,15 @@ any organism is safe to eat.
 ## Known limits
 
 - Most values are `unverified`. Several are from memory, and there is no evidence for them yet.
-  The hydrogen heating value (120 MJ/kg) is unverified, and the glycolysis, palmitate, and most
-  pathway entries are too.
-- Several values were removed because I could not find a source. That includes the FADH2
-  free energy, aconitase, isocitrate dehydrogenase, pyruvate dehydrogenase, and the other TCA
-  steps. Their entries have `dG_kj: null`.
+  The net ATP yields for glycolysis and most pathway entries are unverified, and so are the
+  ATP costs of protein and DNA synthesis.
+- Several values were removed because I could not find a source. That includes the glycolysis
+  free energy (the -96 kJ/mol I found is a cellular value, not standard), the FADH2 free energy,
+  aconitase, isocitrate dehydrogenase, pyruvate dehydrogenase, and the other TCA steps. Their
+  entries have `dG_kj: null`.
+- Some values disagree between sources. Glycogen synthesis costs 1 or 2 ATP equivalents
+  depending on where you start counting, and the palmitate ATP yield is 106 or 129 depending on
+  the P/O convention. The table uses one figure and marks it.
 - Two earlier values were wrong and have been corrected from search results: citrate
   synthase (-32.2 kJ/mol, not -31.4) and the Knallgas ATP yield (2 per H2, not 1).
 - ATP yields for respiration and the electron transport chain are model values from the P/O

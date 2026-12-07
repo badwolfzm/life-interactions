@@ -22,8 +22,9 @@ _H2O_G_PER_MOL = 2 * M["H"] + M["O"]
 WATER_G_PER_G_H2 = (2 * _H2O_G_PER_MOL) / (2 * _H2_G_PER_MOL)
 O2_G_PER_G_H2 = (M["O"] * 2) / (2 * _H2_G_PER_MOL)
 
-# Hydrogen lower heating value, kJ/kg. Recalled value (about 120 MJ/kg). NOT checked against a source yet.
-H2_LHV_KJ_PER_KG = 120_000
+# Hydrogen lower heating value, kJ/kg. 120.1 MJ/kg from National Academies Table H-2
+# (https://www.nationalacademies.org/read/10922/chapter/21).
+H2_LHV_KJ_PER_KG = 120_100
 
 
 class MissingParameter(ValueError):

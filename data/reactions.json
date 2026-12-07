@@ -17,8 +17,8 @@
       "id": "glycolysis",
       "name": "Glycolysis",
       "equation": "glucose + 2 NAD+ + 2 ADP + 2 Pi -> 2 pyruvate + 2 NADH + 2 ATP + 2 H2O",
-      "kind": "catabolic",
-      "dG_kj": -85,
+      "kind": "pathway_step",
+      "dG_kj": null,
       "atp_equiv": 2,
       "needs": [
         "NAD+",
@@ -29,7 +29,7 @@
         "NADH (must be reoxidised)"
       ],
       "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; NOT checked against a source.",
+      "source": "No standard free energy (dG0') for glucose to 2 pyruvate was found in sources. A figure of -96 kJ/mol is the cellular value in erythrocytes, not the standard value, so dG is removed. Net 2 ATP is a standard textbook value and is unverified.",
       "notes": "Net gain of 2 ATP. Yield depends on what happens to pyruvate and NADH afterwards."
     },
     {
@@ -94,7 +94,7 @@
       "name": "Complete oxidation of palmitate (beta-oxidation + TCA + OXPHOS)",
       "equation": "palmitate + 23 O2 + ~106 ADP + ~106 Pi -> 16 CO2 + 16 H2O + ~106 ATP",
       "kind": "catabolic",
-      "dG_kj": -9790,
+      "dG_kj": -9800,
       "atp_equiv": 106,
       "needs": [
         "O2",
@@ -107,8 +107,8 @@
         "CO2",
         "H2O"
       ],
-      "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; NOT checked against a source.",
+      "confidence": "cited",
+      "source": "Free energy about -9800 kJ/mol from a lecture resource (https://ecampusontario.pressbooks.pub/bioc2580/chapter/the-overall-efficiency-of-oxidative-phosphorylation/). Net 106 ATP (28 from beta-oxidation cofactors, 80 from acetyl-CoA, minus 2 for activation) from the same source. Another accounting gives 129 ATP using 12 per acetyl-CoA; the yield depends on the P/O convention.",
       "notes": "Fats yield about twice as much energy per gram as carbohydrate, mainly because they are more reduced. Real yield varies with the same P/O caveat as glucose."
     },
     {
@@ -220,7 +220,7 @@
       "equation": "2 NH4+ + HCO3- + aspartate + 3 ATP + H2O -> urea + fumarate + 2 ADP + 2 Pi + AMP + PPi",
       "kind": "anabolic",
       "dG_kj": null,
-      "atp_equiv": -3,
+      "atp_equiv": -4,
       "needs": [
         "NH4+ (ammonia)",
         "HCO3-",
@@ -234,8 +234,8 @@
         "AMP",
         "PPi"
       ],
-      "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; NOT checked against a source.",
+      "confidence": "cited",
+      "source": "Total cost of 4 ATP equivalents per urea (three ATP hydrolysed plus one extra from PPi, which counts as a high-energy bond): https://getoncourse.ai/notes/us-medical-pg/step-1/biochemistry/urea-cycle/energy-requirements-of-urea-cycle/",
       "notes": "Converts toxic ammonia into urea for excretion. Mammals and many fish use it; birds use uric acid; many insects and reptiles use uric acid or ammonia."
     },
     {
@@ -463,7 +463,7 @@
       "equation": "glucose + ATP + UTP + glycogen(n) -> glycogen(n+1) + ADP + UDP + PPi",
       "kind": "anabolic",
       "dG_kj": null,
-      "atp_equiv": -3,
+      "atp_equiv": -2,
       "needs": [
         "glucose",
         "ATP",
@@ -477,8 +477,8 @@
         "UDP",
         "PPi (hydrolysed to 2 Pi)"
       ],
-      "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; NOT checked against a source.",
+      "confidence": "low",
+      "source": "Cost per glucose residue depends on the starting point. Sources disagree: Berg gives 1 ATP equivalent from glucose-6-P. Another source gives 2 ATP from free glucose. The -2 value here is that second figure, and it is low confidence. Sources: https://digfir-published.macmillanusa.com/berg8e/berg8e_ch21_5.html",
       "notes": "Cost: 1 ATP for hexokinase, then 2 high-energy bonds for UTP. Starting from glucose-1-phosphate saves the hexokinase ATP (cost 2)."
     },
     {
@@ -538,8 +538,8 @@
         "Pi",
         "CoA (recycled)"
       ],
-      "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; NOT checked against a source.",
+      "confidence": "cited",
+      "source": "Net 8 acetyl-CoA + 7 ATP + 14 NADPH -> palmitate, from University of Utah notes (https://library.med.utah.edu/NetBiochem/FattyAcids/5_1b.html) and BioNumbers (https://bionumbers.hms.harvard.edu/bionumber.aspx?id=100175). Cytosolic acetyl-CoA from mitochondria costs about 1 ATP more per acetyl-CoA via citrate, not counted here.",
       "notes": "7 ATP pays for the 7 malonyl-CoA units. 14 NADPH are also needed, mostly from the pentose phosphate pathway. In animals this runs in the cytosol."
     },
     {
@@ -666,8 +666,8 @@
         "Pi",
         "NADP+"
       ],
-      "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; NOT checked against a source.",
+      "confidence": "cited",
+      "source": "Overall ratio 3 CO2 : 9 ATP : 6 NADPH per net G3P, reported by Proteopedia (https://proteopedia.org/wiki/index.php/Calvin_cycle) and Wikipedia. Per the equation in those sources, one net G3P comes from three cycle turns.",
       "notes": "Per 3 CO2 fixed: 3 ATP and 2 NADPH per CO2. The NADPH cost in ATP-equivalents is not counted here. Rubisco also reacts with O2 (photorespiration), which wastes energy and carbon."
     },
     {
@@ -717,7 +717,7 @@
       "equation": "4 H2 + 2 CO2 -> acetate + 2 H2O",
       "kind": "catabolic",
       "dG_kj": -95,
-      "atp_equiv": 0.5,
+      "atp_equiv": 1,
       "needs": [
         "H2",
         "CO2",
@@ -730,8 +730,8 @@
         "acetate",
         "H2O"
       ],
-      "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; NOT checked against a source.",
+      "confidence": "low",
+      "source": "Free energy -95 kJ/mol for 2 CO2 + 4 H2 -> acetate + 2 H2O, from Wikipedia Acetogenesis (https://en.wikipedia.org/wiki/Acetogenesis), citing Ragsdale and Pierce 2008. The 1977 Thauer attribution is NOT confirmed. ATP 1 per acetate from the same review, which gives 1-2 under standard conditions; less at low H2 (Poehlein et al.).",
       "notes": "The ATP yield is a rough estimate and varies by organism. It is much smaller than the glucose yields, so acetogens grow slowly. The pathway fixes CO2 without the Calvin cycle, and it is oxygen-sensitive."
     }
   ]
