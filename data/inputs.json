@@ -1,0 +1,115 @@
+{
+  "_note": "Sourced inputs for the hydrogen-to-biomass routes. Items marked gap were not found in sources. Biomass composition is for E. coli (a proxy), not the hydrogen-oxidising strain.",
+  "per_kg_dry_biomass": {
+    "basis": "Neidhardt et al. values for E. coli dry mass, via BioNumbers",
+    "items": [
+      {
+        "element": "nitrogen",
+        "percent_dry": 14.0,
+        "g_per_kg": 140,
+        "source": "BioNumbers 100651 (https://bionumbers.hms.harvard.edu/bionumber.aspx?s=n&v=0&id=100651). Conflicts with the 11.4% N in the repo formula CH1.8O0.5N0.2 (114 g/kg).",
+        "confidence": "cited"
+      },
+      {
+        "element": "phosphorus",
+        "percent_dry": 3.0,
+        "g_per_kg": 30,
+        "source": "BioNumbers 100653 (https://bionumbers.hms.harvard.edu/bionumber.aspx?s=n&v=0&id=100653)",
+        "confidence": "cited"
+      },
+      {
+        "element": "sulfur",
+        "percent_dry": 1.0,
+        "g_per_kg": 10,
+        "source": "BioNumbers 100655 (https://bionumbers.hms.harvard.edu/bionumber.aspx?id=100655&ver=0)",
+        "confidence": "cited"
+      },
+      {
+        "element": "magnesium",
+        "percent_dry": 0.05,
+        "g_per_kg": 0.5,
+        "source": "BioNumbers 100657 (https://bionumbers.hms.harvard.edu/bionumber.aspx?s=n&v=1&id=100657). Looks low for bacterial dry mass; check the original text.",
+        "confidence": "low"
+      },
+      {
+        "element": "trace elements (Mn, Co, Cu, Zn, Mo) combined",
+        "percent_dry": 0.3,
+        "g_per_kg": 3,
+        "source": "BioNumbers 100660 (https://bionumbers.hms.harvard.edu/bionumber.aspx?s=n&v=1&id=100660)",
+        "confidence": "cited"
+      },
+      {
+        "element": "potassium",
+        "percent_dry": null,
+        "g_per_kg": null,
+        "source": "gap: no value found",
+        "confidence": "unverified"
+      },
+      {
+        "element": "iron",
+        "percent_dry": null,
+        "g_per_kg": null,
+        "source": "gap: no value found",
+        "confidence": "unverified"
+      }
+    ]
+  },
+  "mineral_medium_per_litre": {
+    "basis": "Published C. necator H16 lithoautotrophic media. Recipes differ; none is canonical.",
+    "recipes": [
+      {
+        "name": "lithoautotrophic medium A",
+        "components_g_per_L": {
+          "Na2HPO4·7H2O": 6.74,
+          "KH2PO4": 1.5,
+          "(NH4)2SO4": 1.0,
+          "MgSO4·7H2O": 0.08
+        },
+        "source": "One lithoautotrophic study (search snippet; full paper not opened). Trace elements not specified.",
+        "confidence": "low"
+      },
+      {
+        "name": "minimal medium B",
+        "components_g_per_L": {
+          "Na2HPO4·12H2O": 9.0,
+          "KH2PO4": 1.5,
+          "NH4Cl": 1.0,
+          "MgSO4·7H2O": 0.2,
+          "CaCl2": 0.02
+        },
+        "source": "A second minimal medium from another study (search snippet)",
+        "confidence": "low"
+      },
+      {
+        "name": "DSMZ-style chemolithotrophic medium H-3",
+        "components_g_per_L": {
+          "MgSO4·7H2O": 0.5,
+          "CaCl2·2H2O": 0.01,
+          "MnCl2·4H2O": 0.005,
+          "NaVO3·H2O": 0.005,
+          "ferric ammonium citrate": 0.05
+        },
+        "source": "Patent example citing DSMZ medium 81 (H-3). Plus 5 mL/L trace-element solution SL-6. Verify against the DSMZ catalogue before use.",
+        "confidence": "low"
+      }
+    ]
+  },
+  "electrolyser_catalysts": {
+    "iridium_anode": {
+      "current_g_per_kW": "0.3-0.75",
+      "target_g_per_kW": 0.01,
+      "source": "Ir intensity from search snippets of arXiv and PMC reviews (https://arxiv.org/html/2509.05357v1; https://pmc.ncbi.nlm.nih.gov/articles/PMC9332215/table/tab6). Target from the same literature. Not opened.",
+      "confidence": "low"
+    },
+    "platinum_group_metals_total": {
+      "current_g_per_kW": 0.8,
+      "later_stage_g_per_kW": [
+        0.1,
+        0.03
+      ],
+      "source": "DOE PGM table, both electrodes combined (https://www.energy.gov/node/1478171); search snippet only.",
+      "confidence": "low"
+    }
+  },
+  "plant_materials_gap": "Solar panel materials (silicon and others), membranes, gas storage and piping were not sourced. Not included here."
+}

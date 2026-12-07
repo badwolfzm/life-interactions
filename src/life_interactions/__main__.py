@@ -70,6 +70,27 @@ def cmd_routes(reference, routes) -> int:
     return 0
 
 
+def cmd_inputs() -> int:
+    import json
+    from pathlib import Path
+    data = json.loads((Path(__file__).resolve().parents[2] / "data" / "inputs.json").read_text(encoding="utf-8"))
+    print("Per kg dry biomass (E. coli proxy):")
+    for it in data["per_kg_dry_biomass"]["items"]:
+        g = "gap" if it["g_per_kg"] is None else f"{it['g_per_kg']:g} g"
+        print(f"  {it['element']:<42}{g:>10}  [{it['confidence']}]")
+    print("\nMineral media (g/L), not canonical:")
+    for rec in data["mineral_medium_per_litre"]["recipes"]:
+        print(f"  {rec['name']} [{rec['confidence']}]")
+        for k, v in rec["components_g_per_L"].items():
+            print(f"      {k:<26}{v:>8g}")
+    cat = data["electrolyser_catalysts"]
+    print("\nElectrolyser catalysts (per kW):")
+    print(f"  iridium anode: {cat['iridium_anode']['current_g_per_kW']} g/kW today, target {cat['iridium_anode']['target_g_per_kW']} g/kW")
+    print(f"  PGM total: {cat['platinum_group_metals_total']['current_g_per_kW']} g/kW today")
+    print("\nNot sourced: " + data["plant_materials_gap"])
+    return 0
+
+
 def cmd_balance(reference, routes, route_id: str, kg: float) -> int:
     route = find_route(routes, route_id)
     if range_only(route):
@@ -119,6 +140,7 @@ def main(argv: list[str] | None = None) -> int:
     show.add_argument("reaction_id")
     sub.add_parser("check", help="validate the data file")
     sub.add_parser("routes", help="list biomass production routes")
+    sub.add_parser("inputs", help="sourced mineral and catalyst inputs")
     bal = sub.add_parser("balance", help="mass and energy balance for one route")
     bal.add_argument("route_id")
     bal.add_argument("--kg", type=float, default=1.0, help="kg of dry biomass (default 1)")
@@ -129,6 +151,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_list(reactions)
     if args.command == "show":
         return cmd_show(reactions, args.reaction_id)
+    if args.command == "inputs":
+        return cmd_inputs()
     if args.command == "routes":
         reference, routes = load_routes()
         return cmd_routes(reference, routes)

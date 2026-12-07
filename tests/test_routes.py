@@ -93,5 +93,22 @@ class PvRouteTests(unittest.TestCase):
         self.assertTrue(any("standard test conditions" in w for w in lo.warnings))
 
 
+class InputDataTests(unittest.TestCase):
+    @staticmethod
+    def _inputs():
+        import json
+        from pathlib import Path
+        return json.loads((Path(__file__).resolve().parents[1] / "data" / "inputs.json").read_text(encoding="utf-8"))
+
+    def test_inputs_file_has_gaps_marked(self):
+        gaps = [i["element"] for i in self._inputs()["per_kg_dry_biomass"]["items"] if i["g_per_kg"] is None]
+        self.assertEqual(sorted(gaps), ["iron", "potassium"])
+
+    def test_per_kg_values_match_percent_dry(self):
+        for it in self._inputs()["per_kg_dry_biomass"]["items"]:
+            if it["g_per_kg"] is not None:
+                self.assertAlmostEqual(it["g_per_kg"], it["percent_dry"] * 10, places=6, msg=it["element"])
+
+
 if __name__ == "__main__":
     unittest.main()
