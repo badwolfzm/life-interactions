@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "description": "Explicit representations for atom/charge accounting. Not independently curated thermodynamic or biological evidence.",
+  "species": {
+    "water": {
+      "atoms": {
+        "H": 2,
+        "O": 1
+      },
+      "charge": 0
+    },
+    "hydrogen": {
+      "atoms": {
+        "H": 2
+      },
+      "charge": 0
+    },
+    "oxygen": {
+      "atoms": {
+        "O": 2
+      },
+      "charge": 0
+    },
+    "carbon_dioxide": {
+      "atoms": {
+        "C": 1,
+        "O": 2
+      },
+      "charge": 0
+    },
+    "methane": {
+      "atoms": {
+        "C": 1,
+        "H": 4
+      },
+      "charge": 0
+    },
+    "glucose": {
+      "atoms": {
+        "C": 6,
+        "H": 12,
+        "O": 6
+      },
+      "charge": 0
+    },
+    "citrate": {
+      "atoms": {
+        "C": 6,
+        "H": 5,
+        "O": 7
+      },
+      "charge": -3
+    },
+    "isocitrate": {
+      "atoms": {
+        "C": 6,
+        "H": 5,
+        "O": 7
+      },
+      "charge": -3
+    },
+    "fumarate": {
+      "atoms": {
+        "C": 4,
+        "H": 2,
+        "O": 4
+      },
+      "charge": -2
+    },
+    "malate": {
+      "atoms": {
+        "C": 4,
+        "H": 4,
+        "O": 5
+      },
+      "charge": -2
+    },
+    "atp": {
+      "atoms": {
+        "C": 10,
+        "H": 12,
+        "N": 5,
+        "O": 13,
+        "P": 3
+      },
+      "charge": -4
+    },
+    "adp": {
+      "atoms": {
+        "C": 10,
+        "H": 12,
+        "N": 5,
+        "O": 10,
+        "P": 2
+      },
+      "charge": -3
+    },
+    "hydrogen_phosphate": {
+      "atoms": {
+        "H": 1,
+        "P": 1,
+        "O": 4
+      },
+      "charge": -2
+    },
+    "proton": {
+      "atoms": {
+        "H": 1
+      },
+      "charge": 1
+    },
+    "acetate": {
+      "atoms": {
+        "C": 2,
+        "H": 3,
+        "O": 2
+      },
+      "charge": -1
+    }
+  },
+  "equations": [
+    {
+      "reaction_id": "methanogenesis_hydrogenotrophic",
+      "terms": {
+        "carbon_dioxide": -1,
+        "hydrogen": -4,
+        "methane": 1,
+        "water": 2
+      },
+      "note": "Net material equation only; ATP accounting is separate."
+    },
+    {
+      "reaction_id": "knallgas_h2_oxidation",
+      "terms": {
+        "hydrogen": -1,
+        "oxygen": "-1/2",
+        "water": 1
+      },
+      "note": "Net material equation; no organism or process parameters."
+    },
+    {
+      "reaction_id": "electrolysis_water",
+      "terms": {
+        "water": -2,
+        "hydrogen": 2,
+        "oxygen": 1
+      },
+      "note": "Electricity is energy, not a molecular species; excluded from atom balance."
+    },
+    {
+      "reaction_id": "photosynthesis_glucose",
+      "terms": {
+        "carbon_dioxide": -6,
+        "water": -6,
+        "glucose": 1,
+        "oxygen": 6
+      },
+      "note": "Net material equation only; photons excluded and no claim about light requirement."
+    },
+    {
+      "reaction_id": "aconitase",
+      "terms": {
+        "citrate": -1,
+        "isocitrate": 1
+      },
+      "note": "Explicit triply deprotonated species; identical composition alone does not establish isomer identity."
+    },
+    {
+      "reaction_id": "fumarase",
+      "terms": {
+        "fumarate": -1,
+        "water": -1,
+        "malate": 1
+      },
+      "note": "Explicit dianions."
+    },
+    {
+      "reaction_id": "atp_hydrolysis",
+      "terms": {
+        "atp": -1,
+        "water": -1,
+        "adp": 1,
+        "hydrogen_phosphate": 1,
+        "proton": 1
+      },
+      "note": "Explicit uncomplexed ionic species; includes a proton omitted from the simplified catalog equation."
+    },
+    {
+      "reaction_id": "wood_ljungdahl_net",
+      "terms": {
+        "hydrogen": -4,
+        "carbon_dioxide": -2,
+        "acetate": 1,
+        "water": 2,
+        "proton": 1
+      },
+      "note": "Explicit acetate anion and proton for net material bookkeeping only."
+    }
+  ]
+}
