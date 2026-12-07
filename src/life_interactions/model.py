@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -91,16 +92,24 @@ def validate(reactions: list[Reaction]) -> list[str]:
         if r.id in seen:
             problems.append(f"duplicate id {r.id}")
         seen.add(r.id)
+        if not r.id.strip():
+            problems.append("empty reaction id")
+        if not math.isfinite(r.atp_equiv):
+            problems.append(f"{r.id}: non-finite ATP equivalents")
+        if r.dG_kj is not None and not math.isfinite(r.dG_kj):
+            problems.append(f"{r.id}: non-finite dG_kj")
         if r.kind not in KINDS:
             problems.append(f"{r.id}: unknown kind {r.kind!r}")
         if r.confidence not in CONFIDENCE:
             problems.append(f"{r.id}: unknown confidence {r.confidence!r}")
         if r.kind == "catabolic" and (r.dG_kj is None or r.dG_kj >= 0):
             problems.append(f"{r.id}: catabolic reactions must have negative dG_kj")
+        if r.kind == "catabolic" and r.efficiency is not None and not 0 <= r.efficiency <= 1:
+            problems.append(f"{r.id}: ATP capture fraction outside [0, 1] in standard-state model")
         if r.kind == "anabolic" and r.atp_equiv > 0:
             problems.append(f"{r.id}: anabolic reactions should consume ATP (atp_equiv <= 0)")
         if not r.needs:
             problems.append(f"{r.id}: no needs listed")
-        if not r.source:
+        if not r.source.strip():
             problems.append(f"{r.id}: no source given")
     return problems

@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import sys
 
-from .balance import balance, find_route, load_routes
+from .balance import balance, find_route, load_routes, validate_routes
 from .model import find, load_reactions, validate
 
 
@@ -39,12 +39,13 @@ def cmd_show(reactions, reaction_id: str) -> int:
 
 
 def cmd_check(reactions) -> int:
-    problems = validate(reactions)
+    reference, routes = load_routes()
+    problems = validate(reactions) + validate_routes(reference, routes)
     if problems:
         for p in problems:
             print(p)
         return 1
-    print(f"ok: {len(reactions)} reactions, no problems")
+    print(f"ok: {len(reactions)} reactions, {len(routes)} routes, no model validation problems")
     return 0
 
 
@@ -102,7 +103,10 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_routes(reference, routes)
     if args.command == "balance":
         reference, routes = load_routes()
-        return cmd_balance(reference, routes, args.route_id, args.kg)
+        try:
+            return cmd_balance(reference, routes, args.route_id, args.kg)
+        except (ValueError, KeyError, OverflowError) as exc:
+            parser.error(str(exc))
     return cmd_check(reactions)
 
 

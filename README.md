@@ -10,7 +10,7 @@ A data-backed table of core biochemical reactions in living cells, recording for
 
 ## Scope
 
-"Every known interaction" is not achievable in one table. The current version covers 27 entries:
+"Every known interaction" is not achievable in one table. The current version covers 35 entries:
 
 - **Energy capture:** glycolysis, lactic and alcoholic fermentation, aerobic respiration of
   glucose, palmitate oxidation, methanogenesis, photosynthesis.
@@ -22,10 +22,11 @@ A data-backed table of core biochemical reactions in living cells, recording for
 - **Energy currency:** ATP hydrolysis.
 
 It is designed to grow: add an entry to `data/reactions.json` and run
-`python -m life_interactions check`.
+`PYTHONPATH=src python -m life_interactions check`.
+The check validates reaction and route model inputs, finite physical quantities and
+energy bounds. It does not prove chemical balance, biological feasibility or food safety.
 
-Not yet covered: the electron transport chain as separate complexes, the pentose phosphate
-pathway, gluconeogenesis, amino acid and nucleotide synthesis pathways, nitrification and other
+Not yet covered: the electron transport chain as separate complexes, gluconeogenesis, amino acid and nucleotide synthesis pathways, nitrification and other
 chemolithotrophy, sulfur and iron metabolism, signalling, and ecological interactions between
 organisms.
 
