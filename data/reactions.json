@@ -363,6 +363,71 @@
       "confidence": "high",
       "source": "Nelson and Cox, Lehninger Principles of Biochemistry",
       "notes": "Each fatty acid activation spends ATP to AMP plus PPi, which is 2 ATP equivalents. Three fatty acids give 6."
+    },
+    {
+      "id": "electron_transport_nadh",
+      "name": "Electron transport chain: NADH oxidation to water (complexes I-IV and ATP synthase)",
+      "equation": "NADH + 1/2 O2 + H+ + ~2.5 ADP + ~2.5 Pi -> NAD+ + H2O + ~2.5 ATP",
+      "kind": "catabolic",
+      "dG_kj": -220,
+      "atp_equiv": 2.5,
+      "needs": ["NADH", "O2", "ADP", "Pi", "intact inner membrane"],
+      "waste": ["NAD+ (recycled)", "H2O"],
+      "confidence": "medium",
+      "source": "dG0' from Berg, Tymoczko, Stryer (about -220 kJ/mol); P/O of 2.5 from Hinkle 2005, Biochim Biophys Acta",
+      "notes": "The ATP yield is a model value. Proton leak and transport costs lower it in real cells. Complex I pumps protons, complexes III and IV pump more, and ATP synthase makes ATP from the proton gradient."
+    },
+    {
+      "id": "electron_transport_fadh2",
+      "name": "Electron transport chain: FADH2 oxidation to water (enters at complex II)",
+      "equation": "FADH2 + 1/2 O2 + ~1.5 ADP + ~1.5 Pi -> FAD + H2O + ~1.5 ATP",
+      "kind": "catabolic",
+      "dG_kj": -150,
+      "atp_equiv": 1.5,
+      "needs": ["FADH2", "O2", "ADP", "Pi", "intact inner membrane"],
+      "waste": ["FAD (recycled)", "H2O"],
+      "confidence": "medium",
+      "source": "dG0' about -150 kJ/mol (Berg, Tymoczko, Stryer); P/O of 1.5 from Hinkle 2005",
+      "notes": "Bypasses complex I, so it yields fewer protons pumped and therefore less ATP than NADH."
+    },
+    {
+      "id": "knallgas_h2_oxidation",
+      "name": "Knallgas reaction: hydrogen oxidation by hydrogen-oxidising bacteria",
+      "equation": "H2 + 1/2 O2 -> H2O",
+      "kind": "catabolic",
+      "dG_kj": -237,
+      "atp_equiv": 1,
+      "needs": ["H2", "O2", "membrane-bound hydrogenase", "electron transport chain"],
+      "waste": ["H2O"],
+      "confidence": "low",
+      "source": "dG0' from standard free energy of formation of liquid water (-237 kJ/mol). ATP yield of about 1 per H2 is a rough estimate (Cupriavidus necator and other Knallgas bacteria)",
+      "notes": "Per mole of H2. The energy source for chemolithoautotrophs that run on hydrogen. The ATP yield varies with strain and growth conditions, so treat it as low confidence."
+    },
+    {
+      "id": "electrolysis_water",
+      "name": "Water electrolysis (electricity to hydrogen and oxygen)",
+      "equation": "2 H2O + electricity -> 2 H2 + O2",
+      "kind": "input_process",
+      "dG_kj": 474,
+      "atp_equiv": 0,
+      "needs": ["H2O", "electricity"],
+      "waste": ["O2"],
+      "confidence": "high",
+      "source": "dG0' of 2 H2O -> 2 H2 + O2 is 2 x 237 kJ/mol. Practical efficiency of 60-80% (LHV basis) is set in data/routes.json, not here",
+      "notes": "Not biological. It is the energy input of the hydrogen route. Its efficiency is applied in the balance module, not in this table."
+    },
+    {
+      "id": "calvin_cycle_per_3_co2",
+      "name": "Calvin-Benson cycle: CO2 fixation (per 3 CO2 to glyceraldehyde-3-phosphate)",
+      "equation": "3 CO2 + 9 ATP + 6 NADPH -> glyceraldehyde-3-phosphate + 9 ADP + 8 Pi + 6 NADP+ (water balance omitted)",
+      "kind": "anabolic",
+      "dG_kj": null,
+      "atp_equiv": -9,
+      "needs": ["CO2", "ATP", "NADPH", "Rubisco", "ribulose-1,5-bisphosphate regeneration enzymes"],
+      "waste": ["ADP", "Pi", "NADP+"],
+      "confidence": "high",
+      "source": "Berg, Tymoczko, Stryer, Biochemistry; Nelson and Cox, Lehninger Principles of Biochemistry",
+      "notes": "Per 3 CO2 fixed: 3 ATP and 2 NADPH per CO2. The NADPH cost in ATP-equivalents is not counted here. Rubisco also reacts with O2 (photorespiration), which wastes energy and carbon."
     }
   ]
 }

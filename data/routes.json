@@ -1,0 +1,46 @@
+{
+  "_schema": {
+    "energy_source": "electricity | solar",
+    "electrolysis_efficiency": "electricity to H2 (LHV basis), electricity routes only",
+    "biomass_yield_g_per_g_h2": "grams of dry biomass made per gram of H2 consumed, electricity routes only. Must be measured for a real strain",
+    "solar_to_biomass_efficiency": "chemical energy in biomass / incident solar energy, solar routes only",
+    "confidence": "low | medium | high"
+  },
+  "biomass_reference": {
+    "formula": {"C": 1, "H": 1.8, "O": 0.5, "N": 0.2},
+    "formula_label": "CH1.8O0.5N0.2 (common single-cell biomass formula, per C-mol)",
+    "energy_kj_per_g": 20,
+    "energy_note": "Typical combustion energy of dry microbial biomass, about 18-22 kJ/g. Medium confidence, and strain-dependent.",
+    "source": "Common single-cell protein and microbial biomass references (e.g. Nelson and Cox for the energy range)"
+  },
+  "routes": [
+    {
+      "id": "h2_chemolithoautotroph",
+      "name": "Electricity to H2, hydrogen-oxidising bacteria fix CO2 (Calvin cycle)",
+      "energy_source": "electricity",
+      "electrolysis_efficiency": 0.70,
+      "biomass_yield_g_per_g_h2": 0.40,
+      "confidence": "low",
+      "source": "Electrolysis efficiency: typical industrial range 60-80% LHV. Biomass yield 0.4 g/g is an illustrative placeholder, not a measured value for any named strain",
+      "notes": "Chain: electricity -> H2 + O2 (electrolysis) -> biomass (Knallgas oxidation, Calvin cycle). The yield is the weakest number here. Replace it with measured data before any conclusion."
+    },
+    {
+      "id": "crop_photosynthesis",
+      "name": "Sunlight, crop photosynthesis (field, edible biomass)",
+      "energy_source": "solar",
+      "solar_to_biomass_efficiency": 0.015,
+      "confidence": "medium",
+      "source": "Typical field range of 1-2% of incident solar energy (Zhu, Long, Ort 2010, Current Opinion in Biotechnology). Theoretical ceiling about 4.6%",
+      "notes": "Whole-plant figure, including non-edible parts. Edible yield is lower."
+    },
+    {
+      "id": "microalgae_photobioreactor",
+      "name": "Sunlight, microalgae in photobioreactor",
+      "energy_source": "solar",
+      "solar_to_biomass_efficiency": 0.03,
+      "confidence": "low",
+      "source": "Illustrative value. Lab-scale reports vary widely and outdoor productivity is lower",
+      "notes": "Excludes energy for light delivery, mixing, harvesting and drying, which can exceed the energy in the biomass."
+    }
+  ]
+}

@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import sys
 
+from .balance import balance, find_route, load_routes
 from .model import find, load_reactions, validate
 
 
@@ -47,6 +48,38 @@ def cmd_check(reactions) -> int:
     return 0
 
 
+def cmd_routes(routes) -> int:
+    print(f"{'id':<32}{'energy':<12}{'efficiency':>12}{'confidence':>12}")
+    for r in routes:
+        if r["energy_source"] == "electricity":
+            eff = "computed"
+        else:
+            eff = f"{r['solar_to_biomass_efficiency'] * 100:.1f}%"
+        print(f"{r['id']:<32}{r['energy_source']:<12}{eff:>12}{r.get('confidence', 'low'):>12}")
+    return 0
+
+
+def cmd_balance(reference, routes, route_id: str, kg: float) -> int:
+    route = find_route(routes, route_id)
+    b = balance(route, reference, kg)
+    print(f"{b.name}  [{b.route_id}]  per {kg:g} kg dry biomass")
+    print(f"  energy efficiency:  {b.energy_efficiency * 100:.2f}%   (confidence: {b.confidence})")
+    print(f"  biomass energy:     {b.biomass_energy_kj / 3600:.2f} kWh")
+    if b.electricity_kwh is not None:
+        print(f"  electricity in:     {b.electricity_kwh:.1f} kWh")
+        print(f"  H2 consumed:        {b.h2_kg:.3f} kg")
+        print(f"  water for electrolysis: {b.water_kg:.2f} kg")
+        print(f"  O2 from electrolysis:   {b.o2_produced_kg:.2f} kg")
+    else:
+        print(f"  solar energy in:    {b.solar_kj / 3600:.1f} kWh")
+    print(f"  CO2 fixed:          {b.co2_kg:.3f} kg (carbon balance)")
+    print(f"  nitrogen needed:    {b.nitrogen_g:.1f} g")
+    print("  not modelled / caveats:")
+    for w in b.warnings:
+        print(f"    - {w}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="life_interactions")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -54,6 +87,10 @@ def main(argv: list[str] | None = None) -> int:
     show = sub.add_parser("show", help="details of one reaction")
     show.add_argument("reaction_id")
     sub.add_parser("check", help="validate the data file")
+    sub.add_parser("routes", help="list biomass production routes")
+    bal = sub.add_parser("balance", help="mass and energy balance for one route")
+    bal.add_argument("route_id")
+    bal.add_argument("--kg", type=float, default=1.0, help="kg of dry biomass (default 1)")
     args = parser.parse_args(argv)
 
     reactions = load_reactions()
@@ -61,6 +98,12 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_list(reactions)
     if args.command == "show":
         return cmd_show(reactions, args.reaction_id)
+    if args.command == "routes":
+        _, routes = load_routes()
+        return cmd_routes(routes)
+    if args.command == "balance":
+        reference, routes = load_routes()
+        return cmd_balance(reference, routes, args.route_id, args.kg)
     return cmd_check(reactions)
 
 

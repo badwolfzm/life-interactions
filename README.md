@@ -30,7 +30,40 @@ chemolithotrophy, sulfur and iron metabolism, signalling, and ecological interac
 organisms.
 
 Pathway kinds: `pathway_step` is one enzymatic step, with its own dG0' and no efficiency.
-`pathway_summary` is a net result for a whole pathway.
+`pathway_summary` is a net result for a whole pathway. `input_process` is a non-biological
+step that supplies energy, such as electrolysis.
+
+Added in the latest version: the electron transport chain (NADH and FADH2), Knallgas
+hydrogen oxidation, water electrolysis, and the Calvin cycle (per 3 CO2).
+
+## Mass and energy balance (`routes.json`, `balance.py`)
+
+Estimates the energy input, CO2, nitrogen and hydrogen needed to make 1 kg of dry biomass
+by a given route:
+
+```bash
+PYTHONPATH=src python -m life_interactions routes
+PYTHONPATH=src python -m life_interactions balance h2_chemolithoautotroph --kg 1
+```
+
+Routes:
+
+- **h2_chemolithoautotroph:** electricity, electrolysis to H2, bacteria fix CO2. The result
+  depends on the biomass yield (0.4 g/g), which is a placeholder and must be measured.
+- **crop_photosynthesis:** sunlight, 1.5% field efficiency.
+- **microalgae_photobioreactor:** sunlight, 3% illustrative value.
+
+The balance is a carbon balance, not a full mass balance. Respired CO2, water in the
+biomass and the oxygen the bacteria consume are not modelled, and each caveat is printed
+with the result. Treat any figure as an estimate under stated assumptions, not a measured
+yield.
+
+## Safety requirements
+
+`docs/SAFETY_REQUIREMENTS.md` lists the checks each candidate organism and process would
+need to pass, grouped by identity, toxicology, pathogens, nutrition, process safety, and
+environment. Every check is currently "not assessed". This repository does not establish
+that any organism is safe to eat.
 
 ## Definitions
 
