@@ -96,7 +96,7 @@ class MissingParameterTests(unittest.TestCase):
         for r in routes:
             if r["energy_source"] == "electricity":
                 self.assertIsNone(r["biomass_yield_g_per_g_h2"], r["id"])
-            elif r["solar_to_biomass_efficiency"] is not None:
+            elif r.get("solar_to_biomass_efficiency") is not None:
                 self.assertIn(r["confidence"], {"low", "cited", "medium", "high"}, r["id"])
                 self.assertTrue(r["source"], r["id"])
 

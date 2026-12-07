@@ -66,6 +66,20 @@
       "confidence": "low",
       "source": "Outdoor photobioreactors reported at about 4% of sunlight (https://www.nature.com/articles/s41598-019-55358-6). Theoretical limit given as 8-13% in reviews. Source snippets only.",
       "notes": "Excludes energy for light delivery, mixing, harvesting and drying, which can exceed the energy in the biomass."
+    },
+    {
+      "id": "pv_h2_chemolithoautotroph",
+      "name": "Sunlight -> solar PV -> electrolysis -> H2, hydrogen-oxidising bacteria fix CO2",
+      "energy_source": "solar_pv",
+      "pv_efficiency": 0.244,
+      "electrolysis_efficiency": 0.65,
+      "biomass_yield_range_g_per_g_h2": [
+        2.3,
+        3.6
+      ],
+      "confidence": "low",
+      "source": "PV efficiency 24.4% is a company-reported mass-production module figure, AIKO (https://www.pv-tech.org/industry-updates/aiko-pushes-limits-of-solar-with-new-world-record-mass-produced-module-efficiency/); lab record 25.44% by Trina (https://www.trinasolar.com/us/20250109-2247). Electrolysis 65% from DOE PEM status. Biomass yield range as for h2_chemolithoautotroph (conflicting, low confidence).",
+      "notes": "Uses the same yield range as the electricity route, so it inherits its uncertainty; the upper end is the one flagged as implausible. Panel efficiency is a rating, not real output in the field."
     }
   ]
 }

@@ -75,6 +75,8 @@ def balance(route: dict, reference: dict, biomass_kg: float = 1.0) -> Balance:
     """Carbon, energy, nitrogen and hydrogen balance for biomass_kg of dry biomass."""
     if route["energy_source"] == "electricity":
         _require(route, reference, ["biomass_yield_g_per_g_h2", "electrolysis_efficiency"])
+    elif route["energy_source"] == "solar_pv":
+        _require(route, reference, ["biomass_yield_g_per_g_h2", "electrolysis_efficiency", "pv_efficiency"])
     elif route["energy_source"] == "solar":
         _require(route, reference, ["solar_to_biomass_efficiency"])
     else:
@@ -91,7 +93,33 @@ def balance(route: dict, reference: dict, biomass_kg: float = 1.0) -> Balance:
     nitrogen_g = biomass_g * nitrogen_fraction
 
     warnings: list[str] = []
-    if route["energy_source"] == "electricity":
+    if route["energy_source"] == "solar_pv":
+        h2_kg = biomass_kg / route["biomass_yield_g_per_g_h2"]
+        electricity_kj = h2_kg * H2_LHV_KJ_PER_KG / route["electrolysis_efficiency"]
+        sunlight_kj = electricity_kj / route["pv_efficiency"]
+        result = Balance(
+            route_id=route["id"],
+            name=route["name"],
+            biomass_kg=biomass_kg,
+            energy_source="solar_pv",
+            energy_input_kj=sunlight_kj,
+            energy_efficiency=biomass_energy_kj / sunlight_kj,
+            biomass_energy_kj=biomass_energy_kj,
+            electricity_kwh=electricity_kj / 3600.0,
+            solar_kj=sunlight_kj,
+            co2_kg=co2_kg,
+            nitrogen_g=nitrogen_g,
+            h2_kg=h2_kg,
+            water_kg=h2_kg * WATER_G_PER_G_H2,
+            o2_produced_kg=h2_kg * O2_G_PER_G_H2,
+            confidence=route.get("confidence", "unverified"),
+        )
+        warnings += [
+            "Panel efficiency is a rating under standard test conditions. Real output is lower (heat, dust, angle). Not modelled.",
+            "Inverter, storage and grid losses are not modelled.",
+            "Oxygen the bacteria consume, water in the biomass, and nitrogen-source energy are not modelled.",
+        ]
+    elif route["energy_source"] == "electricity":
         h2_kg = biomass_kg / route["biomass_yield_g_per_g_h2"]  # yield is g biomass per g H2
         energy_input_kj = h2_kg * H2_LHV_KJ_PER_KG / route["electrolysis_efficiency"]
         energy_efficiency = biomass_energy_kj / energy_input_kj
@@ -153,7 +181,7 @@ def find_route(routes: list[dict], route_id: str) -> dict:
 
 def _keys(route: dict) -> tuple[str, str]:
     """(point-value key, range key) for the route's energy source."""
-    if route["energy_source"] == "electricity":
+    if route["energy_source"] in ("electricity", "solar_pv"):
         return "biomass_yield_g_per_g_h2", "biomass_yield_range_g_per_g_h2"
     return "solar_to_biomass_efficiency", "solar_to_biomass_range"
 

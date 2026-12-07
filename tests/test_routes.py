@@ -62,5 +62,36 @@ class SourcedRangeTests(unittest.TestCase):
         self.assertIsNone(r["biomass_yield_range_g_per_g_h2"])
 
 
+class PvRouteTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.reference, cls.routes = load_routes()
+
+    def test_pv_route_uses_sourced_panel_efficiency(self):
+        r = find_route(self.routes, "pv_h2_chemolithoautotroph")
+        self.assertEqual(r["pv_efficiency"], 0.244)
+        self.assertEqual(r["energy_source"], "solar_pv")
+
+    def test_pv_sunlight_input_is_electricity_divided_by_panel_efficiency(self):
+        from life_interactions.balance import balance_range
+        r = find_route(self.routes, "pv_h2_chemolithoautotroph")
+        lo, hi = balance_range(r, self.reference, 1.0)
+        self.assertAlmostEqual(lo.solar_kj, lo.electricity_kwh * 3600 / 0.244, places=3)
+        self.assertAlmostEqual(lo.energy_efficiency, lo.biomass_energy_kj / lo.solar_kj, places=9)
+
+    def test_pv_efficiency_is_about_7_to_11_percent_of_sunlight(self):
+        from life_interactions.balance import balance_range
+        r = find_route(self.routes, "pv_h2_chemolithoautotroph")
+        lo, hi = balance_range(r, self.reference, 1.0)
+        self.assertAlmostEqual(lo.energy_efficiency, 0.070, places=2)
+        self.assertAlmostEqual(hi.energy_efficiency, 0.109, places=2)
+
+    def test_pv_route_has_its_own_caveats(self):
+        from life_interactions.balance import balance_range
+        r = find_route(self.routes, "pv_h2_chemolithoautotroph")
+        lo, _ = balance_range(r, self.reference, 1.0)
+        self.assertTrue(any("standard test conditions" in w for w in lo.warnings))
+
+
 if __name__ == "__main__":
     unittest.main()
