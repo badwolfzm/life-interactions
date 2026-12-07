@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "description": "Research screening scenarios, not diets, operating instructions, or validated system designs.",
+  "routes": [
+    {
+      "id": "crops",
+      "name": "Direct solar crops",
+      "solar_to_biomass": 0.01,
+      "electricity_to_biomass": null,
+      "evidence": "literature benchmark, gross plant biomass",
+      "source": "https://doi.org/10.1111/jipb.13206"
+    },
+    {
+      "id": "electro_ag",
+      "name": "PV plus electro-agriculture",
+      "solar_to_biomass": 0.028,
+      "electricity_to_biomass": null,
+      "evidence": "2024 published estimate including direct air capture, gross biomass",
+      "source": "https://doi.org/10.1016/j.joule.2024.09.011"
+    },
+    {
+      "id": "h2_scp",
+      "name": "PV plus hydrogen-derived microbial protein",
+      "solar_to_biomass": null,
+      "electricity_to_biomass": 0.18,
+      "evidence": "published space-system model, gross biomass; solar efficiency derived with user PV assumption",
+      "source": "https://doi.org/10.1016/j.actaastro.2020.12.009"
+    }
+  ],
+  "assumptions": {
+    "daily_kcal": 2000,
+    "solar_kwh_m2_day": 5,
+    "pv_efficiency": 0.2,
+    "usable_energy_fraction": 0.5
+  },
+  "nutrition_reference": "https://www.who.int/en/news-room/fact-sheets/detail/healthy-diet",
+  "notes": "The usable-energy fraction is a hypothetical aggregate sensitivity parameter, not measured or an assertion that any biomass can be consumed. Do not interpret energy equivalence as dietary adequacy."
+}
