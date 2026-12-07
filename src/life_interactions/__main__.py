@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import sys
 
-from .balance import balance, find_route, load_routes
+from .balance import MissingParameter, balance, find_route, load_routes
 from .model import find, load_reactions, validate
 
 
@@ -51,16 +51,24 @@ def cmd_check(reactions) -> int:
 def cmd_routes(reference, routes) -> int:
     print(f"{'id':<32}{'energy':<13}{'efficiency':>12}{'kWh/kg':>10}{'confidence':>12}")
     for r in routes:
-        b = balance(r, reference, 1.0)
-        kwh = f"{b.electricity_kwh:.0f}" if b.electricity_kwh is not None else "-"
-        print(f"{r['id']:<32}{r['energy_source']:<13}{b.energy_efficiency * 100:>11.2f}%"
-              f"{kwh:>10}{r.get('confidence', 'low'):>12}")
+        try:
+            b = balance(r, reference, 1.0)
+        except MissingParameter:
+            eff, kwh = "not set", "-"
+        else:
+            eff = f"{b.energy_efficiency * 100:.2f}%"
+            kwh = f"{b.electricity_kwh:.0f}" if b.electricity_kwh is not None else "-"
+        print(f"{r['id']:<32}{r['energy_source']:<13}{eff:>12}{kwh:>10}{r.get('confidence', 'unverified'):>12}")
     return 0
 
 
 def cmd_balance(reference, routes, route_id: str, kg: float) -> int:
     route = find_route(routes, route_id)
-    b = balance(route, reference, kg)
+    try:
+        b = balance(route, reference, kg)
+    except MissingParameter as e:
+        print(e)
+        return 2
     print(f"{b.name}  [{b.route_id}]  per {kg:g} kg dry biomass")
     print(f"  energy efficiency:  {b.energy_efficiency * 100:.2f}%   (confidence: {b.confidence})")
     print(f"  biomass energy:     {b.biomass_energy_kj / 3600:.2f} kWh")

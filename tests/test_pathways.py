@@ -28,7 +28,7 @@ class WoodLjungdahlTests(unittest.TestCase):
         r = find(self.reactions, "wood_ljungdahl_net")
         self.assertLess(r.dG_kj, 0)
         self.assertLess(r.atp_equiv, 1)
-        self.assertEqual(r.confidence, "low")
+        self.assertEqual(r.confidence, "unverified")
 
     def test_acetogen_efficiency_is_below_glycolysis_yield_per_glucose(self):
         acetogen = find(self.reactions, "wood_ljungdahl_net")

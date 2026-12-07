@@ -1,27 +1,27 @@
 import unittest
 
-from life_interactions.balance import balance, find_route, load_routes
+from life_interactions.balance import MissingParameter, balance, find_route, load_routes
 
 
-class RouteComparisonTests(unittest.TestCase):
+class RouteDataTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.reference, cls.routes = load_routes()
 
-    def test_acetogen_route_exists_and_is_flagged_low_confidence(self):
+    def test_acetogen_route_exists_with_no_invented_yield(self):
         r = find_route(self.routes, "h2_acetogen")
-        self.assertEqual(r["confidence"], "low")
-        self.assertIn("placeholder", r["source"])
+        self.assertIsNone(r["biomass_yield_g_per_g_h2"])
+        self.assertIn("Not set", r["source"])
 
-    def test_acetogen_uses_same_electrolysis_as_knallgas_route(self):
+    def test_acetogen_and_knallgas_routes_share_the_same_hydrogen_chain(self):
         a = find_route(self.routes, "h2_acetogen")
         k = find_route(self.routes, "h2_chemolithoautotroph")
         self.assertEqual(a["electrolysis_efficiency"], k["electrolysis_efficiency"])
+        self.assertEqual(a["energy_source"], k["energy_source"])
 
-    def test_lower_yield_means_proportionally_more_electricity(self):
-        a = balance(find_route(self.routes, "h2_acetogen"), self.reference, 1.0)
-        k = balance(find_route(self.routes, "h2_chemolithoautotroph"), self.reference, 1.0)
-        self.assertAlmostEqual(a.electricity_kwh / k.electricity_kwh, 2.0, places=6)
+    def test_acetogen_route_cannot_be_computed_yet(self):
+        with self.assertRaises(MissingParameter):
+            balance(find_route(self.routes, "h2_acetogen"), self.reference, 1.0)
 
 
 if __name__ == "__main__":

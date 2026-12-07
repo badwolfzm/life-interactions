@@ -1,8 +1,8 @@
-"""Mass and energy balance for routes that turn an energy source and CO2 into biomass.
+"""Carbon, energy and hydrogen balance for routes that make biomass from an energy source and CO2.
 
-Everything is computed per kilogram of dry biomass. The results depend on the parameters in
-data/routes.json. Where a parameter is a placeholder, the result is only as good as that
-parameter, and the report says so.
+Results are per kilogram of dry biomass. A route is only computed when every parameter it
+needs is set in data/routes.json. Parameters are left null until they come from a measured or
+sourced value. A route with a missing parameter raises MissingParameter instead of guessing.
 """
 
 from __future__ import annotations
@@ -13,15 +13,21 @@ from pathlib import Path
 
 DEFAULT_ROUTES = Path(__file__).resolve().parents[2] / "data" / "routes.json"
 
-# Molar masses (g/mol)
+# Standard atomic masses (g/mol)
 M = {"C": 12.011, "H": 1.008, "O": 15.999, "N": 14.007}
 
-# H2 lower heating value (LHV), kJ per kg. Standard value, ~120 MJ/kg.
+# Electrolysis stoichiometry, derived from molar masses: 2 H2O -> 2 H2 + O2
+_H2_G_PER_MOL = 2 * M["H"]
+_H2O_G_PER_MOL = 2 * M["H"] + M["O"]
+WATER_G_PER_G_H2 = (2 * _H2O_G_PER_MOL) / (2 * _H2_G_PER_MOL)
+O2_G_PER_G_H2 = (M["O"] * 2) / (2 * _H2_G_PER_MOL)
+
+# Hydrogen lower heating value, kJ/kg. Recalled value (about 120 MJ/kg), not checked against a source.
 H2_LHV_KJ_PER_KG = 120_000
 
-# Stoichiometry of water electrolysis, per gram of H2 produced
-WATER_G_PER_G_H2 = 9.0   # 2 H2O (36 g) -> 2 H2 (4 g)
-O2_G_PER_G_H2 = 8.0      # 2 H2O -> 2 H2 + O2 (32 g O2 per 4 g H2)
+
+class MissingParameter(ValueError):
+    """Raised when a route needs a parameter that is not set in the data file."""
 
 
 @dataclass
@@ -31,16 +37,16 @@ class Balance:
     biomass_kg: float
     energy_source: str
     energy_input_kj: float
+    energy_efficiency: float
+    biomass_energy_kj: float
     electricity_kwh: float | None
     solar_kj: float | None
-    biomass_energy_kj: float
-    energy_efficiency: float
     co2_kg: float
     nitrogen_g: float
     h2_kg: float | None = None
     water_kg: float | None = None
     o2_produced_kg: float | None = None
-    confidence: str = "low"
+    confidence: str = "unverified"
     warnings: list[str] = field(default_factory=list)
 
 
@@ -53,8 +59,26 @@ def load_routes(path: Path = DEFAULT_ROUTES) -> tuple[dict, list[dict]]:
     return raw["biomass_reference"], raw["routes"]
 
 
+def _require(route: dict, reference: dict, keys: list[str]) -> None:
+    missing = [k for k in keys if route.get(k) is None]
+    if reference.get("energy_kj_per_g") is None:
+        missing.append("biomass_reference.energy_kj_per_g")
+    if missing:
+        raise MissingParameter(
+            f"{route['id']}: not computable, missing {', '.join(missing)}. "
+            "These must come from a measured or sourced value in data/routes.json."
+        )
+
+
 def balance(route: dict, reference: dict, biomass_kg: float = 1.0) -> Balance:
-    """Energy, carbon, nitrogen and hydrogen balance for producing biomass_kg of dry biomass."""
+    """Carbon, energy, nitrogen and hydrogen balance for biomass_kg of dry biomass."""
+    if route["energy_source"] == "electricity":
+        _require(route, reference, ["biomass_yield_g_per_g_h2", "electrolysis_efficiency"])
+    elif route["energy_source"] == "solar":
+        _require(route, reference, ["solar_to_biomass_efficiency"])
+    else:
+        raise ValueError(f"unknown energy_source {route['energy_source']!r} in {route['id']}")
+
     formula = reference["formula"]
     mass_per_mol = formula_mass(formula)
     carbon_fraction = M["C"] * formula["C"] / mass_per_mol
@@ -67,62 +91,56 @@ def balance(route: dict, reference: dict, biomass_kg: float = 1.0) -> Balance:
 
     warnings: list[str] = []
     if route["energy_source"] == "electricity":
-        yield_g = route["biomass_yield_g_per_g_h2"]
-        eff_el = route["electrolysis_efficiency"]
-        h2_kg = biomass_kg / yield_g  # yield is g biomass per g H2, so kg H2 = kg biomass / yield
-        h2_chemical_kj = h2_kg * H2_LHV_KJ_PER_KG
-        energy_input_kj = h2_chemical_kj / eff_el
-        electricity_kwh = energy_input_kj / 3600.0
-        water_kg = h2_kg * WATER_G_PER_G_H2
-        o2_produced_kg = h2_kg * O2_G_PER_G_H2
-        solar_kj = None
+        h2_kg = biomass_kg / route["biomass_yield_g_per_g_h2"]  # yield is g biomass per g H2
+        energy_input_kj = h2_kg * H2_LHV_KJ_PER_KG / route["electrolysis_efficiency"]
         energy_efficiency = biomass_energy_kj / energy_input_kj
-        warnings.append(
-            "Oxygen the bacteria consume for H2 oxidation is not modelled; the O2 figure is what electrolysis makes."
+        result = Balance(
+            route_id=route["id"],
+            name=route["name"],
+            biomass_kg=biomass_kg,
+            energy_source="electricity",
+            energy_input_kj=energy_input_kj,
+            energy_efficiency=energy_efficiency,
+            biomass_energy_kj=biomass_energy_kj,
+            electricity_kwh=energy_input_kj / 3600.0,
+            solar_kj=None,
+            co2_kg=co2_kg,
+            nitrogen_g=nitrogen_g,
+            h2_kg=h2_kg,
+            water_kg=h2_kg * WATER_G_PER_G_H2,
+            o2_produced_kg=h2_kg * O2_G_PER_G_H2,
+            confidence=route.get("confidence", "unverified"),
         )
-        warnings.append(
-            "Water inside the biomass and water released by respiration are not modelled."
-        )
-        warnings.append(
-            "Ammonia or nitrogen-fixation energy for the nitrogen source is not modelled."
-        )
-    elif route["energy_source"] == "solar":
-        eff = route["solar_to_biomass_efficiency"]
-        energy_input_kj = biomass_energy_kj / eff
-        solar_kj = energy_input_kj
-        electricity_kwh = None
-        h2_kg = None
-        water_kg = None
-        o2_produced_kg = None
-        energy_efficiency = eff
-        warnings.append(
-            "Photosynthesis takes water and CO2 from the air or medium. Those flows are not "
-            "computed per kg, because they depend on the photosynthetic efficiency of the system."
-        )
+        warnings += [
+            "Oxygen the bacteria consume for H2 oxidation is not modelled; the O2 figure is what electrolysis makes.",
+            "Water inside the biomass and water released by respiration are not modelled.",
+            "Energy for the nitrogen source (ammonia or nitrogen fixation) is not modelled.",
+        ]
     else:
-        raise ValueError(f"unknown energy_source {route['energy_source']!r} in {route['id']}")
+        energy_input_kj = biomass_energy_kj / route["solar_to_biomass_efficiency"]
+        result = Balance(
+            route_id=route["id"],
+            name=route["name"],
+            biomass_kg=biomass_kg,
+            energy_source="solar",
+            energy_input_kj=energy_input_kj,
+            energy_efficiency=route["solar_to_biomass_efficiency"],
+            biomass_energy_kj=biomass_energy_kj,
+            electricity_kwh=None,
+            solar_kj=energy_input_kj,
+            co2_kg=co2_kg,
+            nitrogen_g=nitrogen_g,
+            confidence=route.get("confidence", "unverified"),
+        )
+        warnings.append(
+            "Water and CO2 uptake by photosynthesis are not computed per kg, because they depend on "
+            "the efficiency of the whole system."
+        )
 
-    if energy_efficiency > 1:
+    if result.energy_efficiency > 1:
         raise ValueError(f"{route['id']}: energy efficiency above 100%, check parameters")
-
-    return Balance(
-        route_id=route["id"],
-        name=route["name"],
-        biomass_kg=biomass_kg,
-        energy_source=route["energy_source"],
-        energy_input_kj=energy_input_kj,
-        electricity_kwh=electricity_kwh,
-        solar_kj=solar_kj,
-        biomass_energy_kj=biomass_energy_kj,
-        energy_efficiency=energy_efficiency,
-        co2_kg=co2_kg,
-        nitrogen_g=nitrogen_g,
-        h2_kg=h2_kg,
-        water_kg=water_kg,
-        o2_produced_kg=o2_produced_kg,
-        confidence=route.get("confidence", "low"),
-        warnings=warnings,
-    )
+    result.warnings = warnings
+    return result
 
 
 def find_route(routes: list[dict], route_id: str) -> dict:

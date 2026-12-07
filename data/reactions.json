@@ -20,10 +20,16 @@
       "kind": "catabolic",
       "dG_kj": -85,
       "atp_equiv": 2,
-      "needs": ["NAD+", "ADP", "Pi"],
-      "waste": ["NADH (must be reoxidised)"],
-      "confidence": "high",
-      "source": "Berg, Tymoczko, Stryer, Biochemistry (standard textbook values)",
+      "needs": [
+        "NAD+",
+        "ADP",
+        "Pi"
+      ],
+      "waste": [
+        "NADH (must be reoxidised)"
+      ],
+      "confidence": "unverified",
+      "source": "From memory of standard biochemistry references; not yet checked against a source.",
       "notes": "Net gain of 2 ATP. Yield depends on what happens to pyruvate and NADH afterwards."
     },
     {
@@ -33,10 +39,15 @@
       "kind": "catabolic",
       "dG_kj": -196,
       "atp_equiv": 2,
-      "needs": ["ADP", "Pi"],
-      "waste": ["lactate"],
-      "confidence": "high",
-      "source": "Berg, Tymoczko, Stryer, Biochemistry",
+      "needs": [
+        "ADP",
+        "Pi"
+      ],
+      "waste": [
+        "lactate"
+      ],
+      "confidence": "unverified",
+      "source": "From memory of standard biochemistry references; not yet checked against a source.",
       "notes": "Regenerates NAD+ by reducing pyruvate to lactate, so glycolysis can continue without oxygen."
     },
     {
@@ -46,10 +57,16 @@
       "kind": "catabolic",
       "dG_kj": -235,
       "atp_equiv": 2,
-      "needs": ["ADP", "Pi"],
-      "waste": ["ethanol", "CO2"],
-      "confidence": "high",
-      "source": "Berg, Tymoczko, Stryer, Biochemistry",
+      "needs": [
+        "ADP",
+        "Pi"
+      ],
+      "waste": [
+        "ethanol",
+        "CO2"
+      ],
+      "confidence": "unverified",
+      "source": "From memory of standard biochemistry references; not yet checked against a source.",
       "notes": "Yeast pathway. Produces 2 ATP per glucose, the same as lactic fermentation."
     },
     {
@@ -59,10 +76,17 @@
       "kind": "catabolic",
       "dG_kj": -2870,
       "atp_equiv": 30,
-      "needs": ["O2", "ADP", "Pi"],
-      "waste": ["CO2", "H2O"],
-      "confidence": "medium",
-      "source": "Glucose dG0' from standard tables; ATP yield 30-32 per glucose from the P/O ratio model (Hinkle 2005, Biochim Biophys Acta)",
+      "needs": [
+        "O2",
+        "ADP",
+        "Pi"
+      ],
+      "waste": [
+        "CO2",
+        "H2O"
+      ],
+      "confidence": "unverified",
+      "source": "From memory of standard biochemistry references; not yet checked against a source.",
       "notes": "ATP yield is a model estimate. Real cells often produce less because proton leak and transport costs take a share."
     },
     {
@@ -72,10 +96,19 @@
       "kind": "catabolic",
       "dG_kj": -9790,
       "atp_equiv": 106,
-      "needs": ["O2", "ADP", "Pi", "CoA", "carnitine (for transport into mitochondria)"],
-      "waste": ["CO2", "H2O"],
-      "confidence": "medium",
-      "source": "Nelson and Cox, Lehninger Principles of Biochemistry (106 net ATP per palmitate, after 2 ATP spent on activation)",
+      "needs": [
+        "O2",
+        "ADP",
+        "Pi",
+        "CoA",
+        "carnitine (for transport into mitochondria)"
+      ],
+      "waste": [
+        "CO2",
+        "H2O"
+      ],
+      "confidence": "unverified",
+      "source": "From memory of standard biochemistry references; not yet checked against a source.",
       "notes": "Fats yield about twice as much energy per gram as carbohydrate, mainly because they are more reduced. Real yield varies with the same P/O caveat as glucose."
     },
     {
@@ -85,10 +118,16 @@
       "kind": "catabolic",
       "dG_kj": -131,
       "atp_equiv": 1,
-      "needs": ["H2", "CO2"],
-      "waste": ["CH4", "H2O"],
-      "confidence": "medium",
-      "source": "dG0' from Thauer 1977 and later reviews; ~1 ATP per CH4 via ion-motive force (Thauer et al. 2008)",
+      "needs": [
+        "H2",
+        "CO2"
+      ],
+      "waste": [
+        "CH4",
+        "H2O"
+      ],
+      "confidence": "unverified",
+      "source": "From memory of standard biochemistry references; not yet checked against a source.",
       "notes": "Archaeal pathway. ATP yield is small, which is why methanogens grow slowly."
     },
     {
@@ -98,10 +137,15 @@
       "kind": "cofactor",
       "dG_kj": -30.5,
       "atp_equiv": -1,
-      "needs": ["H2O"],
-      "waste": ["ADP", "Pi"],
-      "confidence": "high",
-      "source": "Standard value dG0' = -30.5 kJ/mol. In-cell value is about -50 to -60 kJ/mol (Alberts, Molecular Biology of the Cell)",
+      "needs": [
+        "H2O"
+      ],
+      "waste": [
+        "ADP",
+        "Pi"
+      ],
+      "confidence": "unverified",
+      "source": "From memory of standard biochemistry references; not yet checked against a source.",
       "notes": "Unit of account for the whole table. atp_equiv here is the ATP consumed per ATP hydrolysed, so it is -1 by definition."
     },
     {
@@ -111,10 +155,19 @@
       "kind": "photosynthetic",
       "dG_kj": 2870,
       "atp_equiv": -18,
-      "needs": ["CO2", "H2O", "light", "NADP+", "ADP", "Pi"],
-      "waste": ["O2"],
-      "confidence": "medium",
-      "source": "dG0' from reverse of respiration; ATP and photon costs from Nelson and Cox, Lehninger, and Raven 2000 (Photosynthesis Research)",
+      "needs": [
+        "CO2",
+        "H2O",
+        "light",
+        "NADP+",
+        "ADP",
+        "Pi"
+      ],
+      "waste": [
+        "O2"
+      ],
+      "confidence": "unverified",
+      "source": "From memory of standard biochemistry references; not yet checked against a source.",
       "notes": "Energy is stored, not released, so dG_kj is positive. Efficiency is set by light capture: theoretical maximum is ~4.6% of total solar energy, and crops reach ~1-2%. Efficiency is not calculated here."
     },
     {
@@ -124,10 +177,21 @@
       "kind": "anabolic",
       "dG_kj": null,
       "atp_equiv": -4,
-      "needs": ["amino acids", "tRNA", "ATP", "GTP", "ribosome"],
-      "waste": ["AMP", "PPi", "GDP", "Pi"],
-      "confidence": "high",
-      "source": "Berg, Tymoczko, Stryer, Biochemistry (4 high-energy bonds per residue)",
+      "needs": [
+        "amino acids",
+        "tRNA",
+        "ATP",
+        "GTP",
+        "ribosome"
+      ],
+      "waste": [
+        "AMP",
+        "PPi",
+        "GDP",
+        "Pi"
+      ],
+      "confidence": "unverified",
+      "source": "From memory of standard biochemistry references; not yet checked against a source.",
       "notes": "Two bonds for aminoacyl-tRNA charging and two for elongation and translocation."
     },
     {
@@ -137,10 +201,17 @@
       "kind": "anabolic",
       "dG_kj": null,
       "atp_equiv": -2,
-      "needs": ["dNTPs", "DNA template", "DNA polymerase", "Mg2+"],
-      "waste": ["PPi (hydrolysed to 2 Pi)"],
-      "confidence": "high",
-      "source": "Alberts, Molecular Biology of the Cell (2 high-energy phosphates per dNTP)",
+      "needs": [
+        "dNTPs",
+        "DNA template",
+        "DNA polymerase",
+        "Mg2+"
+      ],
+      "waste": [
+        "PPi (hydrolysed to 2 Pi)"
+      ],
+      "confidence": "unverified",
+      "source": "From memory of standard biochemistry references; not yet checked against a source.",
       "notes": "Cost is the two high-energy bonds in each dNTP. Making the dNTPs themselves costs more."
     },
     {
@@ -150,10 +221,21 @@
       "kind": "anabolic",
       "dG_kj": null,
       "atp_equiv": -3,
-      "needs": ["NH4+ (ammonia)", "HCO3-", "aspartate", "ATP", "ornithine"],
-      "waste": ["urea", "fumarate (recycled)", "AMP", "PPi"],
-      "confidence": "high",
-      "source": "Nelson and Cox, Lehninger (urea cycle costs 4 high-energy phosphates per urea)",
+      "needs": [
+        "NH4+ (ammonia)",
+        "HCO3-",
+        "aspartate",
+        "ATP",
+        "ornithine"
+      ],
+      "waste": [
+        "urea",
+        "fumarate (recycled)",
+        "AMP",
+        "PPi"
+      ],
+      "confidence": "unverified",
+      "source": "From memory of standard biochemistry references; not yet checked against a source.",
       "notes": "Converts toxic ammonia into urea for excretion. Mammals and many fish use it; birds use uric acid; many insects and reptiles use uric acid or ammonia."
     },
     {
@@ -163,10 +245,20 @@
       "kind": "anabolic",
       "dG_kj": null,
       "atp_equiv": -16,
-      "needs": ["N2", "ATP", "electron donor (ferredoxin or flavodoxin)", "Mo-Fe cofactor", "anaerobic conditions"],
-      "waste": ["H2", "ADP", "Pi"],
-      "confidence": "high",
-      "source": "Seefeldt et al. 2009 (Annual Review of Biochemistry): 16 ATP per N2 reduced",
+      "needs": [
+        "N2",
+        "ATP",
+        "electron donor (ferredoxin or flavodoxin)",
+        "Mo-Fe cofactor",
+        "anaerobic conditions"
+      ],
+      "waste": [
+        "H2",
+        "ADP",
+        "Pi"
+      ],
+      "confidence": "unverified",
+      "source": "From memory of standard biochemistry references; not yet checked against a source.",
       "notes": "Most expensive step in the table per unit of product. Hydrogen is a by-product, so nitrogen fixers keep oxygen out with protective proteins."
     },
     {
@@ -176,10 +268,19 @@
       "kind": "pathway_step",
       "dG_kj": -33.4,
       "atp_equiv": 0,
-      "needs": ["NAD+", "CoA", "thiamine pyrophosphate", "lipoate", "FAD"],
-      "waste": ["CO2", "NADH (about 2.5 ATP via oxidative phosphorylation, not counted in atp_equiv)"],
-      "confidence": "medium",
-      "source": "Berg, Tymoczko, Stryer, Biochemistry (dG0' about -33 kJ/mol)",
+      "needs": [
+        "NAD+",
+        "CoA",
+        "thiamine pyrophosphate",
+        "lipoate",
+        "FAD"
+      ],
+      "waste": [
+        "CO2",
+        "NADH (about 2.5 ATP via oxidative phosphorylation, not counted in atp_equiv)"
+      ],
+      "confidence": "unverified",
+      "source": "From memory of standard biochemistry references; not yet checked against a source.",
       "notes": "Links glycolysis to the TCA cycle. Effectively irreversible in cells."
     },
     {
@@ -189,10 +290,16 @@
       "kind": "pathway_step",
       "dG_kj": -31.4,
       "atp_equiv": 0,
-      "needs": ["acetyl-CoA", "oxaloacetate", "H2O"],
-      "waste": ["CoA (recycled)"],
-      "confidence": "medium",
-      "source": "Berg, Tymoczko, Stryer, Biochemistry",
+      "needs": [
+        "acetyl-CoA",
+        "oxaloacetate",
+        "H2O"
+      ],
+      "waste": [
+        "CoA (recycled)"
+      ],
+      "confidence": "unverified",
+      "source": "From memory of standard biochemistry references; not yet checked against a source.",
       "notes": "Committed step of the cycle. Strongly exergonic because the thioester bond of acetyl-CoA is hydrolysed."
     },
     {
@@ -202,10 +309,14 @@
       "kind": "pathway_step",
       "dG_kj": 6.3,
       "atp_equiv": 0,
-      "needs": ["citrate"],
-      "waste": ["none"],
-      "confidence": "medium",
-      "source": "Berg, Tymoczko, Stryer, Biochemistry",
+      "needs": [
+        "citrate"
+      ],
+      "waste": [
+        "none"
+      ],
+      "confidence": "unverified",
+      "source": "From memory of standard biochemistry references; not yet checked against a source.",
       "notes": "Isomerisation through a cis-aconitate intermediate. Has an iron-sulfur cluster in its active site."
     },
     {
@@ -215,10 +326,16 @@
       "kind": "pathway_step",
       "dG_kj": -20.9,
       "atp_equiv": 0,
-      "needs": ["NAD+", "Mg2+"],
-      "waste": ["CO2", "NADH (about 2.5 ATP via oxidative phosphorylation, not counted in atp_equiv)"],
-      "confidence": "medium",
-      "source": "Berg, Tymoczko, Stryer, Biochemistry",
+      "needs": [
+        "NAD+",
+        "Mg2+"
+      ],
+      "waste": [
+        "CO2",
+        "NADH (about 2.5 ATP via oxidative phosphorylation, not counted in atp_equiv)"
+      ],
+      "confidence": "unverified",
+      "source": "From memory of standard biochemistry references; not yet checked against a source.",
       "notes": "Main regulatory step of the cycle. NADH and ATP inhibit it; ADP activates it."
     },
     {
@@ -228,10 +345,19 @@
       "kind": "pathway_step",
       "dG_kj": -33.5,
       "atp_equiv": 0,
-      "needs": ["NAD+", "CoA", "thiamine pyrophosphate", "lipoate", "FAD"],
-      "waste": ["CO2", "NADH (about 2.5 ATP via oxidative phosphorylation, not counted in atp_equiv)"],
-      "confidence": "medium",
-      "source": "Berg, Tymoczko, Stryer, Biochemistry",
+      "needs": [
+        "NAD+",
+        "CoA",
+        "thiamine pyrophosphate",
+        "lipoate",
+        "FAD"
+      ],
+      "waste": [
+        "CO2",
+        "NADH (about 2.5 ATP via oxidative phosphorylation, not counted in atp_equiv)"
+      ],
+      "confidence": "unverified",
+      "source": "From memory of standard biochemistry references; not yet checked against a source.",
       "notes": "Structurally similar to pyruvate dehydrogenase. Also irreversible in cells."
     },
     {
@@ -241,10 +367,16 @@
       "kind": "pathway_step",
       "dG_kj": -2.9,
       "atp_equiv": 1,
-      "needs": ["succinyl-CoA", "GDP or ADP", "Pi"],
-      "waste": ["CoA (recycled)"],
-      "confidence": "medium",
-      "source": "Berg, Tymoczko, Stryer, Biochemistry",
+      "needs": [
+        "succinyl-CoA",
+        "GDP or ADP",
+        "Pi"
+      ],
+      "waste": [
+        "CoA (recycled)"
+      ],
+      "confidence": "unverified",
+      "source": "From memory of standard biochemistry references; not yet checked against a source.",
       "notes": "The only step in the cycle that makes a nucleotide triphosphate directly. Counts as 1 ATP equivalent."
     },
     {
@@ -254,10 +386,15 @@
       "kind": "pathway_step",
       "dG_kj": 0,
       "atp_equiv": 0,
-      "needs": ["succinate", "FAD"],
-      "waste": ["FADH2 (about 1.5 ATP via oxidative phosphorylation, not counted in atp_equiv)"],
-      "confidence": "medium",
-      "source": "Berg, Tymoczko, Stryer, Biochemistry (dG0' near zero)",
+      "needs": [
+        "succinate",
+        "FAD"
+      ],
+      "waste": [
+        "FADH2 (about 1.5 ATP via oxidative phosphorylation, not counted in atp_equiv)"
+      ],
+      "confidence": "unverified",
+      "source": "From memory of standard biochemistry references; not yet checked against a source.",
       "notes": "The only TCA enzyme embedded in the inner mitochondrial membrane. It is also complex II of the electron transport chain."
     },
     {
@@ -267,10 +404,15 @@
       "kind": "pathway_step",
       "dG_kj": -3.4,
       "atp_equiv": 0,
-      "needs": ["fumarate", "H2O"],
-      "waste": ["none"],
-      "confidence": "medium",
-      "source": "Berg, Tymoczko, Stryer, Biochemistry",
+      "needs": [
+        "fumarate",
+        "H2O"
+      ],
+      "waste": [
+        "none"
+      ],
+      "confidence": "unverified",
+      "source": "From memory of standard biochemistry references; not yet checked against a source.",
       "notes": "Hydration of a double bond. Stereospecific."
     },
     {
@@ -280,10 +422,15 @@
       "kind": "pathway_step",
       "dG_kj": 29.7,
       "atp_equiv": 0,
-      "needs": ["L-malate", "NAD+"],
-      "waste": ["NADH (about 2.5 ATP via oxidative phosphorylation, not counted in atp_equiv)"],
-      "confidence": "medium",
-      "source": "Berg, Tymoczko, Stryer, Biochemistry",
+      "needs": [
+        "L-malate",
+        "NAD+"
+      ],
+      "waste": [
+        "NADH (about 2.5 ATP via oxidative phosphorylation, not counted in atp_equiv)"
+      ],
+      "confidence": "unverified",
+      "source": "From memory of standard biochemistry references; not yet checked against a source.",
       "notes": "Uphill under standard conditions. Pulled forward because citrate synthase keeps consuming the oxaloacetate."
     },
     {
@@ -293,10 +440,21 @@
       "kind": "pathway_summary",
       "dG_kj": null,
       "atp_equiv": 10,
-      "needs": ["acetyl-CoA", "NAD+", "FAD", "GDP", "Pi", "H2O"],
-      "waste": ["2 CO2", "3 NADH and FADH2 (reoxidised by oxidative phosphorylation, 3 x 2.5 + 1.5 = 9 ATP)", "GTP (1 ATP)"],
-      "confidence": "medium",
-      "source": "Sum of the 8 steps above. P/O values from Hinkle 2005, Biochim Biophys Acta",
+      "needs": [
+        "acetyl-CoA",
+        "NAD+",
+        "FAD",
+        "GDP",
+        "Pi",
+        "H2O"
+      ],
+      "waste": [
+        "2 CO2",
+        "3 NADH and FADH2 (reoxidised by oxidative phosphorylation, 3 x 2.5 + 1.5 = 9 ATP)",
+        "GTP (1 ATP)"
+      ],
+      "confidence": "unverified",
+      "source": "From memory of standard biochemistry references; not yet checked against a source.",
       "notes": "10 ATP equivalents per acetyl-CoA, assuming intact oxidative phosphorylation. Most of the yield comes from the reduced cofactors, not from the cycle's own phosphorylation."
     },
     {
@@ -306,10 +464,21 @@
       "kind": "anabolic",
       "dG_kj": null,
       "atp_equiv": -3,
-      "needs": ["glucose", "ATP", "UTP", "glycogen primer", "glycogen synthase", "branching enzyme (for branches)"],
-      "waste": ["ADP", "UDP", "PPi (hydrolysed to 2 Pi)"],
-      "confidence": "high",
-      "source": "Nelson and Cox, Lehninger Principles of Biochemistry",
+      "needs": [
+        "glucose",
+        "ATP",
+        "UTP",
+        "glycogen primer",
+        "glycogen synthase",
+        "branching enzyme (for branches)"
+      ],
+      "waste": [
+        "ADP",
+        "UDP",
+        "PPi (hydrolysed to 2 Pi)"
+      ],
+      "confidence": "unverified",
+      "source": "From memory of standard biochemistry references; not yet checked against a source.",
       "notes": "Cost: 1 ATP for hexokinase, then 2 high-energy bonds for UTP. Starting from glucose-1-phosphate saves the hexokinase ATP (cost 2)."
     },
     {
@@ -319,10 +488,15 @@
       "kind": "pathway_step",
       "dG_kj": 3.1,
       "atp_equiv": 0,
-      "needs": ["Pi", "glycogen phosphorylase"],
-      "waste": ["none (Pi is consumed)"],
-      "confidence": "medium",
-      "source": "Berg, Tymoczko, Stryer, Biochemistry (glycogen phosphorylase dG0' about +3 kJ/mol)",
+      "needs": [
+        "Pi",
+        "glycogen phosphorylase"
+      ],
+      "waste": [
+        "none (Pi is consumed)"
+      ],
+      "confidence": "unverified",
+      "source": "From memory of standard biochemistry references; not yet checked against a source.",
       "notes": "Glucose-1-phosphate becomes glucose-6-phosphate without ATP. That saves 1 ATP compared with free glucose, which needs hexokinase."
     },
     {
@@ -332,10 +506,15 @@
       "kind": "pathway_step",
       "dG_kj": null,
       "atp_equiv": 0,
-      "needs": ["H2O", "lipase (hormone-sensitive)"],
-      "waste": ["glycerol (enters glycolysis via glycerol-3-phosphate)"],
-      "confidence": "medium",
-      "source": "Nelson and Cox, Lehninger Principles of Biochemistry",
+      "needs": [
+        "H2O",
+        "lipase (hormone-sensitive)"
+      ],
+      "waste": [
+        "glycerol (enters glycolysis via glycerol-3-phosphate)"
+      ],
+      "confidence": "unverified",
+      "source": "From memory of standard biochemistry references; not yet checked against a source.",
       "notes": "Fatty acids then go to beta-oxidation (see palmitate_beta_oxidation). Their activation cost is already in that entry's net 106 ATP."
     },
     {
@@ -345,10 +524,22 @@
       "kind": "anabolic",
       "dG_kj": null,
       "atp_equiv": -7,
-      "needs": ["acetyl-CoA", "ATP", "NADPH", "HCO3- (for acetyl-CoA carboxylase)", "biotin", "fatty acid synthase"],
-      "waste": ["NADP+", "ADP", "Pi", "CoA (recycled)"],
-      "confidence": "high",
-      "source": "Nelson and Cox, Lehninger Principles of Biochemistry",
+      "needs": [
+        "acetyl-CoA",
+        "ATP",
+        "NADPH",
+        "HCO3- (for acetyl-CoA carboxylase)",
+        "biotin",
+        "fatty acid synthase"
+      ],
+      "waste": [
+        "NADP+",
+        "ADP",
+        "Pi",
+        "CoA (recycled)"
+      ],
+      "confidence": "unverified",
+      "source": "From memory of standard biochemistry references; not yet checked against a source.",
       "notes": "7 ATP pays for the 7 malonyl-CoA units. 14 NADPH are also needed, mostly from the pentose phosphate pathway. In animals this runs in the cytosol."
     },
     {
@@ -358,10 +549,20 @@
       "kind": "anabolic",
       "dG_kj": null,
       "atp_equiv": -6,
-      "needs": ["glycerol-3-phosphate", "palmitate", "ATP", "CoA (cycles through)", "acyl-CoA synthetase"],
-      "waste": ["AMP", "PPi (hydrolysed)", "H2O"],
-      "confidence": "high",
-      "source": "Nelson and Cox, Lehninger Principles of Biochemistry",
+      "needs": [
+        "glycerol-3-phosphate",
+        "palmitate",
+        "ATP",
+        "CoA (cycles through)",
+        "acyl-CoA synthetase"
+      ],
+      "waste": [
+        "AMP",
+        "PPi (hydrolysed)",
+        "H2O"
+      ],
+      "confidence": "unverified",
+      "source": "From memory of standard biochemistry references; not yet checked against a source.",
       "notes": "Each fatty acid activation spends ATP to AMP plus PPi, which is 2 ATP equivalents. Three fatty acids give 6."
     },
     {
@@ -371,10 +572,19 @@
       "kind": "catabolic",
       "dG_kj": -220,
       "atp_equiv": 2.5,
-      "needs": ["NADH", "O2", "ADP", "Pi", "intact inner membrane"],
-      "waste": ["NAD+ (recycled)", "H2O"],
-      "confidence": "medium",
-      "source": "dG0' from Berg, Tymoczko, Stryer (about -220 kJ/mol); P/O of 2.5 from Hinkle 2005, Biochim Biophys Acta",
+      "needs": [
+        "NADH",
+        "O2",
+        "ADP",
+        "Pi",
+        "intact inner membrane"
+      ],
+      "waste": [
+        "NAD+ (recycled)",
+        "H2O"
+      ],
+      "confidence": "unverified",
+      "source": "From memory of standard biochemistry references; not yet checked against a source.",
       "notes": "The ATP yield is a model value. Proton leak and transport costs lower it in real cells. Complex I pumps protons, complexes III and IV pump more, and ATP synthase makes ATP from the proton gradient."
     },
     {
@@ -384,10 +594,19 @@
       "kind": "catabolic",
       "dG_kj": -150,
       "atp_equiv": 1.5,
-      "needs": ["FADH2", "O2", "ADP", "Pi", "intact inner membrane"],
-      "waste": ["FAD (recycled)", "H2O"],
-      "confidence": "medium",
-      "source": "dG0' about -150 kJ/mol (Berg, Tymoczko, Stryer); P/O of 1.5 from Hinkle 2005",
+      "needs": [
+        "FADH2",
+        "O2",
+        "ADP",
+        "Pi",
+        "intact inner membrane"
+      ],
+      "waste": [
+        "FAD (recycled)",
+        "H2O"
+      ],
+      "confidence": "unverified",
+      "source": "From memory of standard biochemistry references; not yet checked against a source.",
       "notes": "Bypasses complex I, so it yields fewer protons pumped and therefore less ATP than NADH."
     },
     {
@@ -397,10 +616,17 @@
       "kind": "catabolic",
       "dG_kj": -237,
       "atp_equiv": 1,
-      "needs": ["H2", "O2", "membrane-bound hydrogenase", "electron transport chain"],
-      "waste": ["H2O"],
-      "confidence": "low",
-      "source": "dG0' from standard free energy of formation of liquid water (-237 kJ/mol). ATP yield of about 1 per H2 is a rough estimate (Cupriavidus necator and other Knallgas bacteria)",
+      "needs": [
+        "H2",
+        "O2",
+        "membrane-bound hydrogenase",
+        "electron transport chain"
+      ],
+      "waste": [
+        "H2O"
+      ],
+      "confidence": "unverified",
+      "source": "From memory of standard biochemistry references; not yet checked against a source.",
       "notes": "Per mole of H2. The energy source for chemolithoautotrophs that run on hydrogen. The ATP yield varies with strain and growth conditions, so treat it as low confidence."
     },
     {
@@ -410,10 +636,15 @@
       "kind": "input_process",
       "dG_kj": 474,
       "atp_equiv": 0,
-      "needs": ["H2O", "electricity"],
-      "waste": ["O2"],
-      "confidence": "high",
-      "source": "dG0' of 2 H2O -> 2 H2 + O2 is 2 x 237 kJ/mol. Practical efficiency of 60-80% (LHV basis) is set in data/routes.json, not here",
+      "needs": [
+        "H2O",
+        "electricity"
+      ],
+      "waste": [
+        "O2"
+      ],
+      "confidence": "unverified",
+      "source": "From memory of standard biochemistry references; not yet checked against a source.",
       "notes": "Not biological. It is the energy input of the hydrogen route. Its efficiency is applied in the balance module, not in this table."
     },
     {
@@ -423,10 +654,20 @@
       "kind": "anabolic",
       "dG_kj": null,
       "atp_equiv": -9,
-      "needs": ["CO2", "ATP", "NADPH", "Rubisco", "ribulose-1,5-bisphosphate regeneration enzymes"],
-      "waste": ["ADP", "Pi", "NADP+"],
-      "confidence": "high",
-      "source": "Berg, Tymoczko, Stryer, Biochemistry; Nelson and Cox, Lehninger Principles of Biochemistry",
+      "needs": [
+        "CO2",
+        "ATP",
+        "NADPH",
+        "Rubisco",
+        "ribulose-1,5-bisphosphate regeneration enzymes"
+      ],
+      "waste": [
+        "ADP",
+        "Pi",
+        "NADP+"
+      ],
+      "confidence": "unverified",
+      "source": "From memory of standard biochemistry references; not yet checked against a source.",
       "notes": "Per 3 CO2 fixed: 3 ATP and 2 NADPH per CO2. The NADPH cost in ATP-equivalents is not counted here. Rubisco also reacts with O2 (photorespiration), which wastes energy and carbon."
     },
     {
@@ -436,10 +677,19 @@
       "kind": "pathway_summary",
       "dG_kj": null,
       "atp_equiv": 0,
-      "needs": ["glucose-6-phosphate", "NADP+", "H2O", "glucose-6-phosphate dehydrogenase", "6-phosphogluconate dehydrogenase"],
-      "waste": ["CO2", "2 NADPH (the main product; spent in biosynthesis, worth about 2 ATP-equivalents in the cell but not counted here)"],
-      "confidence": "medium",
-      "source": "Berg, Tymoczko, Stryer, Biochemistry; Nelson and Cox, Lehninger Principles of Biochemistry",
+      "needs": [
+        "glucose-6-phosphate",
+        "NADP+",
+        "H2O",
+        "glucose-6-phosphate dehydrogenase",
+        "6-phosphogluconate dehydrogenase"
+      ],
+      "waste": [
+        "CO2",
+        "2 NADPH (the main product; spent in biosynthesis, worth about 2 ATP-equivalents in the cell but not counted here)"
+      ],
+      "confidence": "unverified",
+      "source": "From memory of standard biochemistry references; not yet checked against a source.",
       "notes": "Makes NADPH, not ATP. It is the main NADPH source for fatty acid synthesis. The overall dG is strongly favourable, but no value is entered here because I did not source a reliable one."
     },
     {
@@ -449,10 +699,16 @@
       "kind": "pathway_step",
       "dG_kj": null,
       "atp_equiv": 0,
-      "needs": ["ribulose-5-phosphate", "transketolase (TPP)", "transaldolase"],
-      "waste": ["none (interconverts sugars)"],
-      "confidence": "medium",
-      "source": "Berg, Tymoczko, Stryer, Biochemistry",
+      "needs": [
+        "ribulose-5-phosphate",
+        "transketolase (TPP)",
+        "transaldolase"
+      ],
+      "waste": [
+        "none (interconverts sugars)"
+      ],
+      "confidence": "unverified",
+      "source": "From memory of standard biochemistry references; not yet checked against a source.",
       "notes": "Interconverts pentoses and C3-C7 sugars. It supplies ribose-5-phosphate for nucleotide synthesis and returns glycolytic intermediates when NADPH demand is low."
     },
     {
@@ -462,10 +718,20 @@
       "kind": "catabolic",
       "dG_kj": -95,
       "atp_equiv": 0.5,
-      "needs": ["H2", "CO2", "Ni-Fe carbon monoxide dehydrogenase / acetyl-CoA synthase", "tetrahydrofolate", "cobalamin", "ATP synthase or Rnf complex"],
-      "waste": ["acetate", "H2O"],
-      "confidence": "low",
-      "source": "dG0' of about -95 kJ/mol for 4 H2 + 2 CO2 -> acetate + 2 H2O (Thauer, Jungermann and Decker 1977, Bacteriological Reviews). ATP yield of about 0.5 from the acetogen bioenergetics literature (Schuchmann and Muller 2014)",
+      "needs": [
+        "H2",
+        "CO2",
+        "Ni-Fe carbon monoxide dehydrogenase / acetyl-CoA synthase",
+        "tetrahydrofolate",
+        "cobalamin",
+        "ATP synthase or Rnf complex"
+      ],
+      "waste": [
+        "acetate",
+        "H2O"
+      ],
+      "confidence": "unverified",
+      "source": "From memory of standard biochemistry references; not yet checked against a source.",
       "notes": "The ATP yield is a rough estimate and varies by organism. It is much smaller than the glucose yields, so acetogens grow slowly. The pathway fixes CO2 without the Calvin cycle, and it is oxygen-sensitive."
     }
   ]
