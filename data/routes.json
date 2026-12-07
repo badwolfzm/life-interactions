@@ -13,11 +13,11 @@
       "O": 0.5,
       "N": 0.2
     },
-    "formula_label": "CH1.8O0.5N0.2 (recalled common single-cell biomass formula; not checked)",
-    "energy_kj_per_g": 20,
-    "energy_note": "Recalled value, not checked against a source.",
-    "source": "From memory; not yet checked against a source.",
-    "confidence": "unverified"
+    "formula_label": "CH1.8O0.5N0.2 (common single-cell biomass formula; source not located yet)",
+    "energy_kj_per_g": 23.04,
+    "energy_note": "Measured heat of combustion of E. coli grown on glucose, ash-free dry biomass, 23.04 kJ/g (BioNumbers, https://bionumbers.hms.harvard.edu/bionumber.aspx?id=101689). Other microbial values in the literature range about 21-23 kJ/g; strain and growth conditions matter.",
+    "source": "BioNumbers entry 101689 (E. coli, glucose, dry ash-free biomass). Strain-specific.",
+    "confidence": "cited"
   },
   "routes": [
     {

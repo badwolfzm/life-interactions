@@ -107,9 +107,14 @@ class MissingParameterTests(unittest.TestCase):
 
 
 class ReactionDataTests(unittest.TestCase):
-    def test_all_reaction_values_are_marked_unverified(self):
+    def test_every_reaction_has_a_declared_confidence(self):
         for r in load_reactions():
-            self.assertEqual(r.confidence, "unverified", r.id)
+            self.assertIn(r.confidence, {"unverified", "low", "cited", "medium", "high"}, r.id)
+
+    def test_cited_values_have_a_source_mentioning_where(self):
+        for r in load_reactions():
+            if r.confidence == "cited":
+                self.assertTrue(r.source, r.id)
 
 
 if __name__ == "__main__":

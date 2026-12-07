@@ -14,7 +14,7 @@ KINDS = {
     "catabolic", "anabolic", "photosynthetic", "cofactor",
     "pathway_step", "pathway_summary", "input_process",
 }
-CONFIDENCE = {"unverified", "high", "medium", "low"}
+CONFIDENCE = {"unverified", "low", "cited", "medium", "high"}
 
 DEFAULT_PATH = Path(__file__).resolve().parents[2] / "data" / "reactions.json"
 

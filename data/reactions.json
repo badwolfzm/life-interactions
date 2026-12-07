@@ -29,7 +29,7 @@
         "NADH (must be reoxidised)"
       ],
       "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; not yet checked against a source.",
+      "source": "From memory of standard biochemistry references; NOT checked against a source.",
       "notes": "Net gain of 2 ATP. Yield depends on what happens to pyruvate and NADH afterwards."
     },
     {
@@ -46,8 +46,8 @@
       "waste": [
         "lactate"
       ],
-      "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; not yet checked against a source.",
+      "confidence": "cited",
+      "source": "Glucose -> 2 lactate: -187 +/- 4 kJ/mol (WUR table, https://edepot.wur.nl/539747); about -197 kJ/mol in a glycolysis reference (https://s10.lite.msu.edu/res/msu/botonl/b_online/library/crofts/bioph354/glycol_dg.html). Value kept at -196, within the cited range.",
       "notes": "Regenerates NAD+ by reducing pyruvate to lactate, so glycolysis can continue without oxygen."
     },
     {
@@ -65,8 +65,8 @@
         "ethanol",
         "CO2"
       ],
-      "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; not yet checked against a source.",
+      "confidence": "cited",
+      "source": "Glucose -> 2 ethanol + 2 CO2: -230 +/- 13 kJ/mol (WUR table, https://edepot.wur.nl/539747). Value kept at -235, within the cited range.",
       "notes": "Yeast pathway. Produces 2 ATP per glucose, the same as lactic fermentation."
     },
     {
@@ -85,8 +85,8 @@
         "CO2",
         "H2O"
       ],
-      "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; not yet checked against a source.",
+      "confidence": "cited",
+      "source": "Glucose free energy -2870 kJ/mol from combustion enthalpy, UMD chemical engineering notes (https://eng.umd.edu/~nsw/chbe482/energy.htm). Other sources give -2880 and -2910 kJ/mol under different conventions. ATP yield of 30 is a model value, unverified.",
       "notes": "ATP yield is a model estimate. Real cells often produce less because proton leak and transport costs take a share."
     },
     {
@@ -108,7 +108,7 @@
         "H2O"
       ],
       "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; not yet checked against a source.",
+      "source": "From memory of standard biochemistry references; NOT checked against a source.",
       "notes": "Fats yield about twice as much energy per gram as carbohydrate, mainly because they are more reduced. Real yield varies with the same P/O caveat as glucose."
     },
     {
@@ -117,7 +117,7 @@
       "equation": "CO2 + 4 H2 -> CH4 + 2 H2O",
       "kind": "catabolic",
       "dG_kj": -131,
-      "atp_equiv": 1,
+      "atp_equiv": 0.5,
       "needs": [
         "H2",
         "CO2"
@@ -126,8 +126,8 @@
         "CH4",
         "H2O"
       ],
-      "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; not yet checked against a source.",
+      "confidence": "low",
+      "source": "Free energy -131 kJ/mol per CH4 from the PMC table citing Thauer 1998 (https://pmc.ncbi.nlm.nih.gov/articles/PMC7374477/table/Tab2). ATP 0.5 per CH4 is a modelling assumption for Methanothermobacter (https://pmc.ncbi.nlm.nih.gov/articles/PMC3087415/figure/fig2); the yield differs by organism.",
       "notes": "Archaeal pathway. ATP yield is small, which is why methanogens grow slowly."
     },
     {
@@ -144,8 +144,8 @@
         "ADP",
         "Pi"
       ],
-      "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; not yet checked against a source.",
+      "confidence": "cited",
+      "source": "Standard free energy -30.5 kJ/mol, Pearson problem set (https://pearson.com/channels/general-chemistry/exam-prep/asset/42ea380e). Purdue handout gives -31 kJ/mol (https://chemed.chem.purdue.edu/chemed/bodnergroup/PDF_2008/43%20Metabolism%20I.pdf).",
       "notes": "Unit of account for the whole table. atp_equiv here is the ATP consumed per ATP hydrolysed, so it is -1 by definition."
     },
     {
@@ -166,9 +166,9 @@
       "waste": [
         "O2"
       ],
-      "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; not yet checked against a source.",
-      "notes": "Energy is stored, not released, so dG_kj is positive. Efficiency is set by light capture: theoretical maximum is ~4.6% of total solar energy, and crops reach ~1-2%. Efficiency is not calculated here."
+      "confidence": "low",
+      "source": "Theoretical C3 limit 4.6% of solar energy, BioNumbers (https://bionumbers.hms.harvard.edu/bionumber.aspx?id=106364). Realised crop efficiency is below half the theoretical maximum (Slattery and Ort: https://lab.igb.illinois.edu/ort/sites/lab.igb.illinois.edu.ort/files/2023-02/Photosynthetic%20Efficiency%20Improvemen.pdf). The earlier 1-2% crop range was not confirmed in a single source.",
+      "notes": "Energy is stored, not released, so dG_kj is positive. Efficiency is set by light capture: the theoretical C3 limit is 4.6% of solar energy. Realised crop efficiency is below half of that. No efficiency is calculated here."
     },
     {
       "id": "protein_synthesis_per_aa",
@@ -191,7 +191,7 @@
         "Pi"
       ],
       "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; not yet checked against a source.",
+      "source": "From memory of standard biochemistry references; NOT checked against a source.",
       "notes": "Two bonds for aminoacyl-tRNA charging and two for elongation and translocation."
     },
     {
@@ -211,7 +211,7 @@
         "PPi (hydrolysed to 2 Pi)"
       ],
       "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; not yet checked against a source.",
+      "source": "From memory of standard biochemistry references; NOT checked against a source.",
       "notes": "Cost is the two high-energy bonds in each dNTP. Making the dNTPs themselves costs more."
     },
     {
@@ -235,7 +235,7 @@
         "PPi"
       ],
       "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; not yet checked against a source.",
+      "source": "From memory of standard biochemistry references; NOT checked against a source.",
       "notes": "Converts toxic ammonia into urea for excretion. Mammals and many fish use it; birds use uric acid; many insects and reptiles use uric acid or ammonia."
     },
     {
@@ -257,16 +257,16 @@
         "ADP",
         "Pi"
       ],
-      "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; not yet checked against a source.",
-      "notes": "Most expensive step in the table per unit of product. Hydrogen is a by-product, so nitrogen fixers keep oxygen out with protective proteins."
+      "confidence": "cited",
+      "source": "16 ATP per N2 from Seefeldt et al. 2020, Chemical Reviews (https://pmc.ncbi.nlm.nih.gov/articles/PMC7703680) and Poudel et al. 2018 (https://pmc.ncbi.nlm.nih.gov/articles/PMC5915786). An alternative model with 8 ATP per N2 is proposed in https://par.nsf.gov/servlets/purl/10545957, so the value is contested.",
+      "notes": "Contested: one model uses 16 ATP per N2 and an alternative uses 8. Hydrogen is a by-product, so nitrogen fixers keep oxygen out with protective proteins."
     },
     {
       "id": "pyruvate_dehydrogenase",
       "name": "Pyruvate dehydrogenase complex (pyruvate to acetyl-CoA)",
       "equation": "pyruvate + NAD+ + CoA -> acetyl-CoA + CO2 + NADH",
       "kind": "pathway_step",
-      "dG_kj": -33.4,
+      "dG_kj": null,
       "atp_equiv": 0,
       "needs": [
         "NAD+",
@@ -280,15 +280,15 @@
         "NADH (about 2.5 ATP via oxidative phosphorylation, not counted in atp_equiv)"
       ],
       "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; not yet checked against a source.",
-      "notes": "Links glycolysis to the TCA cycle. Effectively irreversible in cells."
+      "source": "No source located for this free-energy value; removed rather than guessed.",
+      "notes": "Links glycolysis to the TCA cycle. Effectively irreversible in cells. Value removed: not found in a source."
     },
     {
       "id": "citrate_synthase",
       "name": "Citrate synthase (TCA step 1)",
       "equation": "acetyl-CoA + oxaloacetate + H2O -> citrate + CoA",
       "kind": "pathway_step",
-      "dG_kj": -31.4,
+      "dG_kj": -32.2,
       "atp_equiv": 0,
       "needs": [
         "acetyl-CoA",
@@ -298,8 +298,8 @@
       "waste": [
         "CoA (recycled)"
       ],
-      "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; not yet checked against a source.",
+      "confidence": "cited",
+      "source": "Free energy -32.2 kJ/mol from a Pearson study guide table (https://www.pearson.com/channels/biochemistry/study-guides/the-citric-acid-cycle-tca-cycle-structure). Earlier value of -31.4 was not supported by this source.",
       "notes": "Committed step of the cycle. Strongly exergonic because the thioester bond of acetyl-CoA is hydrolysed."
     },
     {
@@ -307,7 +307,7 @@
       "name": "Aconitase (TCA step 2)",
       "equation": "citrate <-> isocitrate",
       "kind": "pathway_step",
-      "dG_kj": 6.3,
+      "dG_kj": null,
       "atp_equiv": 0,
       "needs": [
         "citrate"
@@ -316,15 +316,15 @@
         "none"
       ],
       "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; not yet checked against a source.",
-      "notes": "Isomerisation through a cis-aconitate intermediate. Has an iron-sulfur cluster in its active site."
+      "source": "No source located for this free-energy value; removed rather than guessed.",
+      "notes": "Isomerisation through a cis-aconitate intermediate. Has an iron-sulfur cluster in its active site. Value removed: not found in a source."
     },
     {
       "id": "isocitrate_dehydrogenase",
       "name": "Isocitrate dehydrogenase (TCA step 3)",
       "equation": "isocitrate + NAD+ -> alpha-ketoglutarate + CO2 + NADH",
       "kind": "pathway_step",
-      "dG_kj": -20.9,
+      "dG_kj": null,
       "atp_equiv": 0,
       "needs": [
         "NAD+",
@@ -335,15 +335,15 @@
         "NADH (about 2.5 ATP via oxidative phosphorylation, not counted in atp_equiv)"
       ],
       "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; not yet checked against a source.",
-      "notes": "Main regulatory step of the cycle. NADH and ATP inhibit it; ADP activates it."
+      "source": "No source located for this free-energy value; removed rather than guessed.",
+      "notes": "Main regulatory step of the cycle. NADH and ATP inhibit it; ADP activates it. Value removed: not found in a source."
     },
     {
       "id": "alpha_ketoglutarate_dehydrogenase",
       "name": "Alpha-ketoglutarate dehydrogenase complex (TCA step 4)",
       "equation": "alpha-ketoglutarate + NAD+ + CoA -> succinyl-CoA + CO2 + NADH",
       "kind": "pathway_step",
-      "dG_kj": -33.5,
+      "dG_kj": null,
       "atp_equiv": 0,
       "needs": [
         "NAD+",
@@ -357,15 +357,15 @@
         "NADH (about 2.5 ATP via oxidative phosphorylation, not counted in atp_equiv)"
       ],
       "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; not yet checked against a source.",
-      "notes": "Structurally similar to pyruvate dehydrogenase. Also irreversible in cells."
+      "source": "No source located for this free-energy value; removed rather than guessed.",
+      "notes": "Structurally similar to pyruvate dehydrogenase. Also irreversible in cells. Value removed: not found in a source."
     },
     {
       "id": "succinyl_coa_synthetase",
       "name": "Succinyl-CoA synthetase (TCA step 5, substrate-level phosphorylation)",
       "equation": "succinyl-CoA + GDP (or ADP) + Pi -> succinate + GTP (or ATP) + CoA",
       "kind": "pathway_step",
-      "dG_kj": -2.9,
+      "dG_kj": null,
       "atp_equiv": 1,
       "needs": [
         "succinyl-CoA",
@@ -376,15 +376,15 @@
         "CoA (recycled)"
       ],
       "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; not yet checked against a source.",
-      "notes": "The only step in the cycle that makes a nucleotide triphosphate directly. Counts as 1 ATP equivalent."
+      "source": "No source located for this free-energy value; removed rather than guessed.",
+      "notes": "The only step in the cycle that makes a nucleotide triphosphate directly. Counts as 1 ATP equivalent. Value removed: not found in a source."
     },
     {
       "id": "succinate_dehydrogenase",
       "name": "Succinate dehydrogenase (TCA step 6, complex II)",
       "equation": "succinate + FAD -> fumarate + FADH2",
       "kind": "pathway_step",
-      "dG_kj": 0,
+      "dG_kj": null,
       "atp_equiv": 0,
       "needs": [
         "succinate",
@@ -394,15 +394,15 @@
         "FADH2 (about 1.5 ATP via oxidative phosphorylation, not counted in atp_equiv)"
       ],
       "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; not yet checked against a source.",
-      "notes": "The only TCA enzyme embedded in the inner mitochondrial membrane. It is also complex II of the electron transport chain."
+      "source": "No source located for this free-energy value; removed rather than guessed.",
+      "notes": "The only TCA enzyme embedded in the inner mitochondrial membrane. It is also complex II of the electron transport chain. Value removed: not found in a source."
     },
     {
       "id": "fumarase",
       "name": "Fumarase (TCA step 7)",
       "equation": "fumarate + H2O -> L-malate",
       "kind": "pathway_step",
-      "dG_kj": -3.4,
+      "dG_kj": null,
       "atp_equiv": 0,
       "needs": [
         "fumarate",
@@ -412,8 +412,8 @@
         "none"
       ],
       "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; not yet checked against a source.",
-      "notes": "Hydration of a double bond. Stereospecific."
+      "source": "No source located for this free-energy value; removed rather than guessed.",
+      "notes": "Hydration of a double bond. Stereospecific. Value removed: not found in a source."
     },
     {
       "id": "malate_dehydrogenase",
@@ -429,8 +429,8 @@
       "waste": [
         "NADH (about 2.5 ATP via oxidative phosphorylation, not counted in atp_equiv)"
       ],
-      "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; not yet checked against a source.",
+      "confidence": "cited",
+      "source": "Free energy +29.7 kJ/mol from the same Pearson study guide table (https://www.pearson.com/channels/biochemistry/study-guides/the-citric-acid-cycle-tca-cycle-structure).",
       "notes": "Uphill under standard conditions. Pulled forward because citrate synthase keeps consuming the oxaloacetate."
     },
     {
@@ -454,7 +454,7 @@
         "GTP (1 ATP)"
       ],
       "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; not yet checked against a source.",
+      "source": "From memory of standard biochemistry references; NOT checked against a source.",
       "notes": "10 ATP equivalents per acetyl-CoA, assuming intact oxidative phosphorylation. Most of the yield comes from the reduced cofactors, not from the cycle's own phosphorylation."
     },
     {
@@ -478,7 +478,7 @@
         "PPi (hydrolysed to 2 Pi)"
       ],
       "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; not yet checked against a source.",
+      "source": "From memory of standard biochemistry references; NOT checked against a source.",
       "notes": "Cost: 1 ATP for hexokinase, then 2 high-energy bonds for UTP. Starting from glucose-1-phosphate saves the hexokinase ATP (cost 2)."
     },
     {
@@ -486,7 +486,7 @@
       "name": "Glycogen breakdown (glycogenolysis, per glucose residue released)",
       "equation": "glycogen(n) + Pi -> glycogen(n-1) + glucose-1-phosphate",
       "kind": "pathway_step",
-      "dG_kj": 3.1,
+      "dG_kj": null,
       "atp_equiv": 0,
       "needs": [
         "Pi",
@@ -496,8 +496,8 @@
         "none (Pi is consumed)"
       ],
       "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; not yet checked against a source.",
-      "notes": "Glucose-1-phosphate becomes glucose-6-phosphate without ATP. That saves 1 ATP compared with free glucose, which needs hexokinase."
+      "source": "No source located for this free-energy value; removed rather than guessed.",
+      "notes": "Glucose-1-phosphate becomes glucose-6-phosphate without ATP. That saves 1 ATP compared with free glucose, which needs hexokinase. Value removed: not found in a source."
     },
     {
       "id": "lipolysis",
@@ -514,7 +514,7 @@
         "glycerol (enters glycolysis via glycerol-3-phosphate)"
       ],
       "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; not yet checked against a source.",
+      "source": "From memory of standard biochemistry references; NOT checked against a source.",
       "notes": "Fatty acids then go to beta-oxidation (see palmitate_beta_oxidation). Their activation cost is already in that entry's net 106 ATP."
     },
     {
@@ -539,7 +539,7 @@
         "CoA (recycled)"
       ],
       "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; not yet checked against a source.",
+      "source": "From memory of standard biochemistry references; NOT checked against a source.",
       "notes": "7 ATP pays for the 7 malonyl-CoA units. 14 NADPH are also needed, mostly from the pentose phosphate pathway. In animals this runs in the cytosol."
     },
     {
@@ -562,7 +562,7 @@
         "H2O"
       ],
       "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; not yet checked against a source.",
+      "source": "From memory of standard biochemistry references; NOT checked against a source.",
       "notes": "Each fatty acid activation spends ATP to AMP plus PPi, which is 2 ATP equivalents. Three fatty acids give 6."
     },
     {
@@ -583,16 +583,16 @@
         "NAD+ (recycled)",
         "H2O"
       ],
-      "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; not yet checked against a source.",
+      "confidence": "low",
+      "source": "P/O of 2.5 for NADH from BioNumbers (https://bionumbers.hms.harvard.edu/bionumber.aspx?id=110628). Free energy of about -220 kJ/mol from one web source giving 52.58 kcal per electron pair; primary text not opened.",
       "notes": "The ATP yield is a model value. Proton leak and transport costs lower it in real cells. Complex I pumps protons, complexes III and IV pump more, and ATP synthase makes ATP from the proton gradient."
     },
     {
       "id": "electron_transport_fadh2",
       "name": "Electron transport chain: FADH2 oxidation to water (enters at complex II)",
       "equation": "FADH2 + 1/2 O2 + ~1.5 ADP + ~1.5 Pi -> FAD + H2O + ~1.5 ATP",
-      "kind": "catabolic",
-      "dG_kj": -150,
+      "kind": "pathway_step",
+      "dG_kj": null,
       "atp_equiv": 1.5,
       "needs": [
         "FADH2",
@@ -605,8 +605,8 @@
         "FAD (recycled)",
         "H2O"
       ],
-      "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; not yet checked against a source.",
+      "confidence": "low",
+      "source": "P/O of 1.5 for FADH2 from BioNumbers (https://bionumbers.hms.harvard.edu/bionumber.aspx?id=110629). No free-energy value was found for FADH2 oxidation, so dG is removed.",
       "notes": "Bypasses complex I, so it yields fewer protons pumped and therefore less ATP than NADH."
     },
     {
@@ -615,7 +615,7 @@
       "equation": "H2 + 1/2 O2 -> H2O",
       "kind": "catabolic",
       "dG_kj": -237,
-      "atp_equiv": 1,
+      "atp_equiv": 2,
       "needs": [
         "H2",
         "O2",
@@ -625,8 +625,8 @@
       "waste": [
         "H2O"
       ],
-      "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; not yet checked against a source.",
+      "confidence": "low",
+      "source": "Free energy -237 kJ/mol from Wikipedia, Hydrogen-oxidizing bacteria (https://en.wikipedia.org/wiki/Hydrogen-oxidizing_bacteria). ATP yield of 2 per H2 from a 1967 study by Bongers on Ralstonia eutropha, as summarised in a web search; primary paper not opened.",
       "notes": "Per mole of H2. The energy source for chemolithoautotrophs that run on hydrogen. The ATP yield varies with strain and growth conditions, so treat it as low confidence."
     },
     {
@@ -643,8 +643,8 @@
       "waste": [
         "O2"
       ],
-      "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; not yet checked against a source.",
+      "confidence": "low",
+      "source": "Derived as 2 x 237 kJ/mol from the Knallgas free energy above. Efficiency is not in this table; route efficiencies are null in data/routes.json.",
       "notes": "Not biological. It is the energy input of the hydrogen route. Its efficiency is applied in the balance module, not in this table."
     },
     {
@@ -667,7 +667,7 @@
         "NADP+"
       ],
       "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; not yet checked against a source.",
+      "source": "From memory of standard biochemistry references; NOT checked against a source.",
       "notes": "Per 3 CO2 fixed: 3 ATP and 2 NADPH per CO2. The NADPH cost in ATP-equivalents is not counted here. Rubisco also reacts with O2 (photorespiration), which wastes energy and carbon."
     },
     {
@@ -689,7 +689,7 @@
         "2 NADPH (the main product; spent in biosynthesis, worth about 2 ATP-equivalents in the cell but not counted here)"
       ],
       "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; not yet checked against a source.",
+      "source": "From memory of standard biochemistry references; NOT checked against a source.",
       "notes": "Makes NADPH, not ATP. It is the main NADPH source for fatty acid synthesis. The overall dG is strongly favourable, but no value is entered here because I did not source a reliable one."
     },
     {
@@ -708,7 +708,7 @@
         "none (interconverts sugars)"
       ],
       "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; not yet checked against a source.",
+      "source": "From memory of standard biochemistry references; NOT checked against a source.",
       "notes": "Interconverts pentoses and C3-C7 sugars. It supplies ribose-5-phosphate for nucleotide synthesis and returns glycolytic intermediates when NADPH demand is low."
     },
     {
@@ -731,7 +731,7 @@
         "H2O"
       ],
       "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; not yet checked against a source.",
+      "source": "From memory of standard biochemistry references; NOT checked against a source.",
       "notes": "The ATP yield is a rough estimate and varies by organism. It is much smaller than the glucose yields, so acetogens grow slowly. The pathway fixes CO2 without the Calvin cycle, and it is oxygen-sensitive."
     }
   ]

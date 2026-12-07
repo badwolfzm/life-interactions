@@ -65,9 +65,12 @@ class ReactionTableTests(unittest.TestCase):
             if r.kind == "pathway_step":
                 self.assertIsNone(r.efficiency, r.id)
 
-    def test_aconitase_is_uphill_and_malate_dehydrogenase_is_uphill(self):
-        self.assertGreater(find(self.reactions, "aconitase").dG_kj, 0)
+    def test_malate_dehydrogenase_is_uphill(self):
         self.assertGreater(find(self.reactions, "malate_dehydrogenase").dG_kj, 0)
+
+    def test_steps_without_a_sourced_value_have_no_dG(self):
+        for rid in ["aconitase", "isocitrate_dehydrogenase", "pyruvate_dehydrogenase"]:
+            self.assertIsNone(find(self.reactions, rid).dG_kj, rid)
 
     def test_glycogen_synthesis_costs_atp_and_breakdown_costs_none(self):
         self.assertLess(find(self.reactions, "glycogen_synthesis").atp_equiv, 0)

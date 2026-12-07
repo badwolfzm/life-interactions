@@ -4,11 +4,15 @@ A table of core biochemical reactions, recording for each one its energy change,
 equivalents, efficiency where meaningful, needs, and waste, plus a balance module for
 biomass routes.
 
-**Status: nothing in the data has been checked against a source yet.** Every reaction value and
-route parameter is marked `unverified`. The numbers that were written from memory have not
-been confirmed against a reference, and the table should not be used for decisions until they
-are. Route parameters that would have needed an invented value are left null, so those
-routes refuse to compute.
+**Status: partly sourced.** Each reaction and route value carries a `confidence` field:
+
+- `cited`: a source was located and the value matches it. The source is named in the entry.
+- `low`: a source exists but is secondary, or the value is derived or contested.
+- `unverified`: no source was found. These values were written from memory and are not
+  checked. Several removed values are listed under "Removed" below.
+
+Route parameters that need a measured value are left null, so those routes refuse to compute.
+Do not use the table for decisions until the `unverified` entries are checked.
 
 ## Scope
 
@@ -83,8 +87,14 @@ any organism is safe to eat.
 
 ## Known limits
 
-- Every value is unverified. Free energies, ATP yields, and the energy content of biomass were
-  written from memory and have not been checked against a reference.
+- Most values are `unverified`. Several are from memory, and there is no evidence for them yet.
+  The hydrogen heating value (120 MJ/kg) is unverified, and the glycolysis, palmitate, and most
+  pathway entries are too.
+- Several values were removed because I could not find a source. That includes the FADH2
+  free energy, aconitase, isocitrate dehydrogenase, pyruvate dehydrogenase, and the other TCA
+  steps. Their entries have `dG_kj: null`.
+- Two earlier values were wrong and have been corrected from search results: citrate
+  synthase (-32.2 kJ/mol, not -31.4) and the Knallgas ATP yield (2 per H2, not 1).
 - ATP yields for respiration and the electron transport chain are model values from the P/O
   ratio. Proton leak and transport costs reduce the real yield in cells.
 - Glycolysis efficiency is the ATP made in that step divided by the energy released by the whole
