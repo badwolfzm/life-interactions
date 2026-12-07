@@ -69,7 +69,7 @@ class ReactionTableTests(unittest.TestCase):
         self.assertGreater(find(self.reactions, "malate_dehydrogenase").dG_kj, 0)
 
     def test_steps_without_a_sourced_value_have_no_dG(self):
-        for rid in ["aconitase", "isocitrate_dehydrogenase", "pyruvate_dehydrogenase"]:
+        for rid in ["aconitase", "pyruvate_dehydrogenase"]:
             self.assertIsNone(find(self.reactions, rid).dG_kj, rid)
 
     def test_glycogen_synthesis_costs_atp_and_breakdown_costs_none(self):

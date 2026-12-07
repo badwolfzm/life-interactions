@@ -48,6 +48,15 @@ class SourcedRangeTests(unittest.TestCase):
         expected_kj = (1 / 2.3) * H2_LHV_KJ_PER_KG / 0.65
         self.assertAlmostEqual(lo.energy_input_kj, expected_kj, places=3)
 
+    def test_crop_route_uses_a_sourced_solar_range(self):
+        r = find_route(self.routes, "crop_photosynthesis")
+        self.assertIsNone(r["solar_to_biomass_efficiency"])
+        self.assertEqual(r["solar_to_biomass_range"], [0.01, 0.024])
+
+    def test_microalgae_route_uses_a_sourced_point_value(self):
+        r = find_route(self.routes, "microalgae_photobioreactor")
+        self.assertEqual(r["solar_to_biomass_efficiency"], 0.04)
+
     def test_acetogen_has_no_range_because_no_measured_value_was_found(self):
         r = find_route(self.routes, "h2_acetogen")
         self.assertIsNone(r["biomass_yield_range_g_per_g_h2"])

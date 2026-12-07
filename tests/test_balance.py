@@ -91,19 +91,23 @@ class MissingParameterTests(unittest.TestCase):
         with self.assertRaises(MissingParameter):
             balance(TEST_SOLAR_ROUTE, reference, 1.0)
 
-    def test_data_file_has_no_invented_route_parameters(self):
+    def test_data_file_has_no_point_value_without_a_source(self):
         reference, routes = load_routes()
         for r in routes:
             if r["energy_source"] == "electricity":
                 self.assertIsNone(r["biomass_yield_g_per_g_h2"], r["id"])
-            else:
-                self.assertIsNone(r["solar_to_biomass_efficiency"], r["id"])
+            elif r["solar_to_biomass_efficiency"] is not None:
+                self.assertIn(r["confidence"], {"low", "cited", "medium", "high"}, r["id"])
+                self.assertTrue(r["source"], r["id"])
 
-    def test_every_data_route_refuses_until_measured(self):
+    def test_routes_without_any_value_refuse_to_compute(self):
         reference, routes = load_routes()
         for r in routes:
-            with self.assertRaises(MissingParameter, msg=r["id"]):
-                balance(r, reference, 1.0)
+            point = r.get("biomass_yield_g_per_g_h2") if r["energy_source"] == "electricity" else r.get("solar_to_biomass_efficiency")
+            rng = r.get("biomass_yield_range_g_per_g_h2") if r["energy_source"] == "electricity" else r.get("solar_to_biomass_range")
+            if point is None and not rng:
+                with self.assertRaises(MissingParameter, msg=r["id"]):
+                    balance(r, reference, 1.0)
 
 
 class ReactionDataTests(unittest.TestCase):

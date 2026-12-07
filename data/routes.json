@@ -13,11 +13,11 @@
       "O": 0.5,
       "N": 0.2
     },
-    "formula_label": "CH1.8O0.5N0.2 (common single-cell biomass formula; source not located yet)",
+    "formula_label": "CH1.8O0.5N0.2 (generic biomass formula; molar mass 24.6 g per C-mol; degree of reduction 4.2)",
     "energy_kj_per_g": 23.04,
     "energy_note": "Measured heat of combustion of E. coli grown on glucose, ash-free dry biomass, 23.04 kJ/g (BioNumbers, https://bionumbers.hms.harvard.edu/bionumber.aspx?id=101689). Other microbial values in the literature range about 21-23 kJ/g; strain and growth conditions matter.",
-    "source": "BioNumbers entry 101689 (E. coli, glucose, dry ash-free biomass). Strain-specific.",
-    "confidence": "cited"
+    "source": "Bioprocess course notes giving CH1.8O0.5N0.2, molar mass 24.6 g/C-mol and degree of reduction 4.2 (course notes, not the original Heijnen and van Dijken papers)",
+    "confidence": "low"
   },
   "routes": [
     {
@@ -50,17 +50,21 @@
       "name": "Sunlight, crop photosynthesis (field, edible biomass)",
       "energy_source": "solar",
       "solar_to_biomass_efficiency": null,
-      "confidence": "unverified",
-      "source": "Not set. Needs a sourced, measured value.",
-      "notes": "Whole-plant figure, including non-edible parts. Edible yield is lower."
+      "confidence": "low",
+      "source": "C3 crops typically reach about 1-2% of solar energy in the field (later review); best full-season canopy values of about 2.4% are reported by reviews citing Zhu, Long and Ort 2008. Theoretical C3 ceiling 4.6% (Zhu et al. 2008, Current Opinion in Biotechnology: https://www.sciencedirect.com/science/article/abs/pii/S0958166908000165). Source snippets only; full papers not opened.",
+      "notes": "Whole-plant figure, including non-edible parts. Edible yield is lower. The range is used, not a point value.",
+      "solar_to_biomass_range": [
+        0.01,
+        0.024
+      ]
     },
     {
       "id": "microalgae_photobioreactor",
       "name": "Sunlight, microalgae in photobioreactor",
       "energy_source": "solar",
-      "solar_to_biomass_efficiency": null,
-      "confidence": "unverified",
-      "source": "Not set. Needs a sourced, measured value.",
+      "solar_to_biomass_efficiency": 0.04,
+      "confidence": "low",
+      "source": "Outdoor photobioreactors reported at about 4% of sunlight (https://www.nature.com/articles/s41598-019-55358-6). Theoretical limit given as 8-13% in reviews. Source snippets only.",
       "notes": "Excludes energy for light delivery, mixing, harvesting and drying, which can exceed the energy in the biomass."
     }
   ]

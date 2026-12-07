@@ -62,8 +62,11 @@ Current state of the routes:
   22 kWh of electricity per kg of biomass, and 29-45% energy efficiency.
 - **h2_acetogen:** electrolyser efficiency 65%, but no biomass yield was found for the organism
   (C. ljungdahlii). It cannot be computed.
-- **crop_photosynthesis** and **microalgae_photobioreactor:** no sourced solar-to-biomass
-  efficiency yet. They cannot be computed.
+- **crop_photosynthesis:** sourced solar-to-biomass range of 1.0% to 2.4% (C3 field values; low
+  confidence, source snippets only). Output is a range, about 270 to 640 kWh of solar energy per
+  kg of biomass.
+- **microalgae_photobioreactor:** 4% solar-to-biomass for outdoor photobioreactors (low
+  confidence, one source). The theoretical limit reported is 8-13%.
 
 The high end of the hydrogen range implies that about 69% of the H2 combustion energy ends up
 in biomass. That is hard to reconcile with an ATP yield of about 2 per H2, so treat the upper

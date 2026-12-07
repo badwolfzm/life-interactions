@@ -151,17 +151,30 @@ def find_route(routes: list[dict], route_id: str) -> dict:
     raise KeyError(f"no route with id {route_id!r}")
 
 
-def balance_range(route: dict, reference: dict, biomass_kg: float = 1.0) -> tuple[Balance, Balance]:
-    """Balance at the low and high end of a sourced biomass-yield range.
+def _keys(route: dict) -> tuple[str, str]:
+    """(point-value key, range key) for the route's energy source."""
+    if route["energy_source"] == "electricity":
+        return "biomass_yield_g_per_g_h2", "biomass_yield_range_g_per_g_h2"
+    return "solar_to_biomass_efficiency", "solar_to_biomass_range"
 
-    Used when the data file gives a range (biomass_yield_range_g_per_g_h2) instead of a single
-    value. Returns (low_yield_result, high_yield_result).
+
+def range_only(route: dict) -> bool:
+    """True when the route has a sourced range but no single point value."""
+    point_key, range_key = _keys(route)
+    return route.get(point_key) is None and bool(route.get(range_key))
+
+
+def balance_range(route: dict, reference: dict, biomass_kg: float = 1.0) -> tuple[Balance, Balance]:
+    """Balance at the low and high end of a sourced range (yield or solar efficiency).
+
+    Returns (low_end_result, high_end_result), in the order of the sorted range.
     """
-    rng = route.get("biomass_yield_range_g_per_g_h2")
+    point_key, range_key = _keys(route)
+    rng = route.get(range_key)
     if not rng:
-        raise MissingParameter(f"{route['id']}: no biomass yield range in data/routes.json")
+        raise MissingParameter(f"{route['id']}: no sourced range in data/routes.json")
     lo, hi = sorted(rng)
     return (
-        balance({**route, "biomass_yield_g_per_g_h2": lo}, reference, biomass_kg),
-        balance({**route, "biomass_yield_g_per_g_h2": hi}, reference, biomass_kg),
+        balance({**route, point_key: lo}, reference, biomass_kg),
+        balance({**route, point_key: hi}, reference, biomass_kg),
     )

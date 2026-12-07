@@ -190,8 +190,8 @@
         "GDP",
         "Pi"
       ],
-      "confidence": "unverified",
-      "source": "From memory of standard biochemistry references; NOT checked against a source.",
+      "confidence": "cited",
+      "source": "4 ATP equivalents per peptide bond (2 for aminoacyl-tRNA formation, 1 GTP per elongation factor). BioNumbers entry 107782 (https://bionumbers.hms.harvard.edu/bionumber.aspx?id=107782). BioNumbers also gives 4.5-5.9 ATP per amino acid for polymerisation including other costs, so the total is a range.",
       "notes": "Two bonds for aminoacyl-tRNA charging and two for elongation and translocation."
     },
     {
@@ -324,7 +324,7 @@
       "name": "Isocitrate dehydrogenase (TCA step 3)",
       "equation": "isocitrate + NAD+ -> alpha-ketoglutarate + CO2 + NADH",
       "kind": "pathway_step",
-      "dG_kj": null,
+      "dG_kj": -20.9,
       "atp_equiv": 0,
       "needs": [
         "NAD+",
@@ -334,8 +334,8 @@
         "CO2",
         "NADH (about 2.5 ATP via oxidative phosphorylation, not counted in atp_equiv)"
       ],
-      "confidence": "unverified",
-      "source": "No source located for this free-energy value; removed rather than guessed.",
+      "confidence": "cited",
+      "source": "Free energy -20.9 kJ/mol, Pearson study guide table (https://www.pearson.com/channels/biochemistry/study-guides/the-citric-acid-cycle-tca-cycle-structure).",
       "notes": "Main regulatory step of the cycle. NADH and ATP inhibit it; ADP activates it. Value removed: not found in a source."
     },
     {
@@ -343,7 +343,7 @@
       "name": "Alpha-ketoglutarate dehydrogenase complex (TCA step 4)",
       "equation": "alpha-ketoglutarate + NAD+ + CoA -> succinyl-CoA + CO2 + NADH",
       "kind": "pathway_step",
-      "dG_kj": null,
+      "dG_kj": -33.4,
       "atp_equiv": 0,
       "needs": [
         "NAD+",
@@ -356,8 +356,8 @@
         "CO2",
         "NADH (about 2.5 ATP via oxidative phosphorylation, not counted in atp_equiv)"
       ],
-      "confidence": "unverified",
-      "source": "No source located for this free-energy value; removed rather than guessed.",
+      "confidence": "cited",
+      "source": "Free energy -33.4 kJ/mol, Pearson study guide table (https://www.pearson.com/channels/biochemistry/study-guides/the-citric-acid-cycle-tca-cycle-structure). Another source gives about -30, so treat as approximate.",
       "notes": "Structurally similar to pyruvate dehydrogenase. Also irreversible in cells. Value removed: not found in a source."
     },
     {
@@ -365,7 +365,7 @@
       "name": "Succinyl-CoA synthetase (TCA step 5, substrate-level phosphorylation)",
       "equation": "succinyl-CoA + GDP (or ADP) + Pi -> succinate + GTP (or ATP) + CoA",
       "kind": "pathway_step",
-      "dG_kj": null,
+      "dG_kj": -2.9,
       "atp_equiv": 1,
       "needs": [
         "succinyl-CoA",
@@ -375,8 +375,8 @@
       "waste": [
         "CoA (recycled)"
       ],
-      "confidence": "unverified",
-      "source": "No source located for this free-energy value; removed rather than guessed.",
+      "confidence": "cited",
+      "source": "Free energy -2.9 kJ/mol, Pearson study guide table (https://www.pearson.com/channels/biochemistry/study-guides/the-citric-acid-cycle-tca-cycle-structure). A lecture gives -3.3.",
       "notes": "The only step in the cycle that makes a nucleotide triphosphate directly. Counts as 1 ATP equivalent. Value removed: not found in a source."
     },
     {
@@ -384,7 +384,7 @@
       "name": "Succinate dehydrogenase (TCA step 6, complex II)",
       "equation": "succinate + FAD -> fumarate + FADH2",
       "kind": "pathway_step",
-      "dG_kj": null,
+      "dG_kj": 0,
       "atp_equiv": 0,
       "needs": [
         "succinate",
@@ -393,8 +393,8 @@
       "waste": [
         "FADH2 (about 1.5 ATP via oxidative phosphorylation, not counted in atp_equiv)"
       ],
-      "confidence": "unverified",
-      "source": "No source located for this free-energy value; removed rather than guessed.",
+      "confidence": "cited",
+      "source": "Free energy 0 kJ/mol, Pearson study guide table (https://www.pearson.com/channels/biochemistry/study-guides/the-citric-acid-cycle-tca-cycle-structure).",
       "notes": "The only TCA enzyme embedded in the inner mitochondrial membrane. It is also complex II of the electron transport chain. Value removed: not found in a source."
     },
     {
