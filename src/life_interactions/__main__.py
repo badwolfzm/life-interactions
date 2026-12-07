@@ -48,14 +48,13 @@ def cmd_check(reactions) -> int:
     return 0
 
 
-def cmd_routes(routes) -> int:
-    print(f"{'id':<32}{'energy':<12}{'efficiency':>12}{'confidence':>12}")
+def cmd_routes(reference, routes) -> int:
+    print(f"{'id':<32}{'energy':<13}{'efficiency':>12}{'kWh/kg':>10}{'confidence':>12}")
     for r in routes:
-        if r["energy_source"] == "electricity":
-            eff = "computed"
-        else:
-            eff = f"{r['solar_to_biomass_efficiency'] * 100:.1f}%"
-        print(f"{r['id']:<32}{r['energy_source']:<12}{eff:>12}{r.get('confidence', 'low'):>12}")
+        b = balance(r, reference, 1.0)
+        kwh = f"{b.electricity_kwh:.0f}" if b.electricity_kwh is not None else "-"
+        print(f"{r['id']:<32}{r['energy_source']:<13}{b.energy_efficiency * 100:>11.2f}%"
+              f"{kwh:>10}{r.get('confidence', 'low'):>12}")
     return 0
 
 
@@ -99,8 +98,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "show":
         return cmd_show(reactions, args.reaction_id)
     if args.command == "routes":
-        _, routes = load_routes()
-        return cmd_routes(routes)
+        reference, routes = load_routes()
+        return cmd_routes(reference, routes)
     if args.command == "balance":
         reference, routes = load_routes()
         return cmd_balance(reference, routes, args.route_id, args.kg)

@@ -25,6 +25,16 @@
       "notes": "Chain: electricity -> H2 + O2 (electrolysis) -> biomass (Knallgas oxidation, Calvin cycle). The yield is the weakest number here. Replace it with measured data before any conclusion."
     },
     {
+      "id": "h2_acetogen",
+      "name": "Electricity to H2, acetogenic bacteria fix CO2 via Wood-Ljungdahl, then biomass",
+      "energy_source": "electricity",
+      "electrolysis_efficiency": 0.70,
+      "biomass_yield_g_per_g_h2": 0.20,
+      "confidence": "low",
+      "source": "Electrolysis efficiency: same assumption as h2_chemolithoautotroph. Biomass yield 0.20 g/g is an illustrative placeholder, chosen by me. It is not measured for any acetogen, and it is not derived from the ATP yield in reactions.json",
+      "notes": "Models the H2 chain with acetogens instead of Knallgas bacteria. The 0.20 vs 0.40 gap is an assumption, not a result. Do not read the comparison with h2_chemolithoautotroph as a finding until both yields are measured for real strains. Acetate is an intermediate here, and its downstream conversion to biomass is folded into the yield. Oxygen-sensitive, so the electrolysis O2 must be kept away from the reactor."
+    },
+    {
       "id": "crop_photosynthesis",
       "name": "Sunlight, crop photosynthesis (field, edible biomass)",
       "energy_source": "solar",
