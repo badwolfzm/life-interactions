@@ -11,7 +11,7 @@ class RouteDataTests(unittest.TestCase):
     def test_acetogen_route_exists_with_no_invented_yield(self):
         r = find_route(self.routes, "h2_acetogen")
         self.assertIsNone(r["biomass_yield_g_per_g_h2"])
-        self.assertIn("Not set", r["source"])
+        self.assertIn("No measured biomass yield", r["source"])
 
     def test_acetogen_and_knallgas_routes_share_the_same_hydrogen_chain(self):
         a = find_route(self.routes, "h2_acetogen")
@@ -22,6 +22,35 @@ class RouteDataTests(unittest.TestCase):
     def test_acetogen_route_cannot_be_computed_yet(self):
         with self.assertRaises(MissingParameter):
             balance(find_route(self.routes, "h2_acetogen"), self.reference, 1.0)
+
+
+class SourcedRangeTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.reference, cls.routes = load_routes()
+
+    def test_knallgas_route_has_a_sourced_range_not_a_point_value(self):
+        r = find_route(self.routes, "h2_chemolithoautotroph")
+        self.assertIsNone(r["biomass_yield_g_per_g_h2"])
+        self.assertEqual(r["biomass_yield_range_g_per_g_h2"], [2.3, 3.6])
+
+    def test_range_balance_is_ordered(self):
+        from life_interactions.balance import balance_range
+        r = find_route(self.routes, "h2_chemolithoautotroph")
+        lo, hi = balance_range(r, self.reference, 1.0)
+        self.assertLess(lo.energy_efficiency, hi.energy_efficiency)
+        self.assertGreater(lo.electricity_kwh, hi.electricity_kwh)
+
+    def test_range_arithmetic_matches_hand_calculation(self):
+        from life_interactions.balance import balance_range, H2_LHV_KJ_PER_KG
+        r = find_route(self.routes, "h2_chemolithoautotroph")
+        lo, _ = balance_range(r, self.reference, 1.0)
+        expected_kj = (1 / 2.3) * H2_LHV_KJ_PER_KG / 0.65
+        self.assertAlmostEqual(lo.energy_input_kj, expected_kj, places=3)
+
+    def test_acetogen_has_no_range_because_no_measured_value_was_found(self):
+        r = find_route(self.routes, "h2_acetogen")
+        self.assertIsNone(r["biomass_yield_range_g_per_g_h2"])
 
 
 if __name__ == "__main__":

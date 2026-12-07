@@ -96,7 +96,6 @@ class MissingParameterTests(unittest.TestCase):
         for r in routes:
             if r["energy_source"] == "electricity":
                 self.assertIsNone(r["biomass_yield_g_per_g_h2"], r["id"])
-                self.assertIsNone(r["electrolysis_efficiency"], r["id"])
             else:
                 self.assertIsNone(r["solar_to_biomass_efficiency"], r["id"])
 

@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import sys
 
-from .balance import MissingParameter, balance, find_route, load_routes
+from .balance import MissingParameter, balance, balance_range, find_route, load_routes
 from .model import find, load_reactions, validate
 
 
@@ -54,7 +54,12 @@ def cmd_routes(reference, routes) -> int:
         try:
             b = balance(r, reference, 1.0)
         except MissingParameter:
-            eff, kwh = "not set", "-"
+            if r.get("biomass_yield_range_g_per_g_h2"):
+                lo, hi = balance_range(r, reference, 1.0)
+                eff = f"{lo.energy_efficiency * 100:.0f}-{hi.energy_efficiency * 100:.0f}%"
+                kwh = f"{lo.electricity_kwh:.0f}-{hi.electricity_kwh:.0f}"
+            else:
+                eff, kwh = "not set", "-"
         else:
             eff = f"{b.energy_efficiency * 100:.2f}%"
             kwh = f"{b.electricity_kwh:.0f}" if b.electricity_kwh is not None else "-"
@@ -64,6 +69,18 @@ def cmd_routes(reference, routes) -> int:
 
 def cmd_balance(reference, routes, route_id: str, kg: float) -> int:
     route = find_route(routes, route_id)
+    if route.get("biomass_yield_g_per_g_h2") is None and route.get("biomass_yield_range_g_per_g_h2"):
+        lo, hi = balance_range(route, reference, kg)
+        print(f"{route['name']}  [{route['id']}]  per {kg:g} kg dry biomass")
+        print("  biomass yield is a sourced RANGE, not a single value (see data/routes.json):")
+        for label, b in (("low yield ", lo), ("high yield", hi)):
+            print(f"  {label}: efficiency {b.energy_efficiency * 100:.1f}%, "
+                  f"electricity {b.electricity_kwh:.1f} kWh, H2 {b.h2_kg:.3f} kg, CO2 {b.co2_kg:.3f} kg")
+        print("  caveats:")
+        for w in lo.warnings:
+            print(f"    - {w}")
+        print("    - The high end implies a large share of H2 energy in biomass; see routes.json notes.")
+        return 0
     try:
         b = balance(route, reference, kg)
     except MissingParameter as e:

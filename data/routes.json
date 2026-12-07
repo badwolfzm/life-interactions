@@ -24,21 +24,26 @@
       "id": "h2_chemolithoautotroph",
       "name": "Electricity to H2, hydrogen-oxidising bacteria fix CO2 (Calvin cycle)",
       "energy_source": "electricity",
-      "electrolysis_efficiency": null,
+      "electrolysis_efficiency": 0.65,
       "biomass_yield_g_per_g_h2": null,
-      "confidence": "unverified",
-      "source": "Not set. Needs a measured biomass yield for a named strain and a measured electrolyser efficiency.",
-      "notes": "Chain: electricity -> H2 + O2 (electrolysis) -> biomass (Knallgas oxidation, Calvin cycle). The yield is the weakest number here. Replace it with measured data before any conclusion."
+      "confidence": "low",
+      "source": "Electrolysis: DOE PEM status of 65% LHV (https://www.energy.gov/eere/fuelcells/technical-targets-proton-exchange-membrane-electrolysis). Biomass yield range, conflicting and not a measured single value: 3.6 g/g is the upper end of a patent serum-bottle experiment with C. necator DSM 531 (3.3-3.6 g/g; patent, not peer-reviewed). 2.3 g/g is a stoichiometric estimate summarised from Lambauer et al., Biotechnology and Bioengineering (1 g biomass needs 0.44 g H2). Neither is a single measured value for a named condition.",
+      "notes": "The range is used, not a point value. The upper end implies that about 69% of the H2 combustion energy ends up in biomass (3.6 x 23.04 kJ/g / 120.1 kJ/g). That is hard to reconcile with an ATP yield of about 2 per H2 (see reactions.json), so treat the upper bound with suspicion. The earlier placeholder of 0.40 g/g I used before was not sourced and is withdrawn.",
+      "biomass_yield_range_g_per_g_h2": [
+        2.3,
+        3.6
+      ]
     },
     {
       "id": "h2_acetogen",
       "name": "Electricity to H2, acetogenic bacteria fix CO2 via Wood-Ljungdahl, then biomass",
       "energy_source": "electricity",
-      "electrolysis_efficiency": null,
+      "electrolysis_efficiency": 0.65,
       "biomass_yield_g_per_g_h2": null,
       "confidence": "unverified",
-      "source": "Not set. Needs a measured biomass yield for a named strain and a measured electrolyser efficiency.",
-      "notes": "Models the H2 chain with acetogens instead of Knallgas bacteria. No comparison with h2_chemolithoautotroph is possible until both biomass yields are measured for real strains. Acetate is an intermediate here, and its downstream conversion to biomass is folded into the yield. Oxygen-sensitive, so the electrolysis O2 must be kept away from the reactor."
+      "source": "Electrolysis: DOE PEM status of 65% LHV (https://www.energy.gov/eere/fuelcells/technical-targets-proton-exchange-membrane-electrolysis). No measured biomass yield for C. ljungdahlii was found. A derived value of about 0.22 g cells per mol H2 (about 0.11 g/g) exists for C. autoethanogenum (a different species) and is not used here.",
+      "notes": "Acetate is an intermediate, and the yield is not known for the organism. Oxygen-sensitive, so keep electrolysis O2 away from the reactor.",
+      "biomass_yield_range_g_per_g_h2": null
     },
     {
       "id": "crop_photosynthesis",

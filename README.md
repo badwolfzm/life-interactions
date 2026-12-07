@@ -53,12 +53,22 @@ PYTHONPATH=src python -m life_interactions routes
 PYTHONPATH=src python -m life_interactions balance h2_chemolithoautotroph --kg 1
 ```
 
-Currently, every route in `data/routes.json` has null parameters, so none can be computed:
+Current state of the routes:
 
-- **h2_chemolithoautotroph** and **h2_acetogen:** need a measured biomass yield per gram of
-  H2 for a named strain, and a measured electrolyser efficiency.
-- **crop_photosynthesis** and **microalgae_photobioreactor:** need a sourced solar-to-biomass
-  efficiency.
+- **h2_chemolithoautotroph:** electrolyser efficiency 65% (DOE PEM status, cited). The biomass
+  yield is a sourced range, 2.3 to 3.6 g biomass per g H2, and not a single value. The low end
+  is a stoichiometric estimate, and the high end is a patent experiment with *C. necator*.
+  Neither is a measured value under defined conditions. The output is a range: about 14 to
+  22 kWh of electricity per kg of biomass, and 29-45% energy efficiency.
+- **h2_acetogen:** electrolyser efficiency 65%, but no biomass yield was found for the organism
+  (C. ljungdahlii). It cannot be computed.
+- **crop_photosynthesis** and **microalgae_photobioreactor:** no sourced solar-to-biomass
+  efficiency yet. They cannot be computed.
+
+The high end of the hydrogen range implies that about 69% of the H2 combustion energy ends up
+in biomass. That is hard to reconcile with an ATP yield of about 2 per H2, so treat the upper
+bound with suspicion. The earlier placeholder I used (0.40 g/g) had no source and has been
+withdrawn.
 
 The carbon balance (CO2 from the carbon fraction of the biomass formula) and the electrolysis
 stoichiometry (water and O2 from molar masses) are computed from formulas, not from recalled

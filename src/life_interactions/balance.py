@@ -149,3 +149,19 @@ def find_route(routes: list[dict], route_id: str) -> dict:
         if r["id"] == route_id:
             return r
     raise KeyError(f"no route with id {route_id!r}")
+
+
+def balance_range(route: dict, reference: dict, biomass_kg: float = 1.0) -> tuple[Balance, Balance]:
+    """Balance at the low and high end of a sourced biomass-yield range.
+
+    Used when the data file gives a range (biomass_yield_range_g_per_g_h2) instead of a single
+    value. Returns (low_yield_result, high_yield_result).
+    """
+    rng = route.get("biomass_yield_range_g_per_g_h2")
+    if not rng:
+        raise MissingParameter(f"{route['id']}: no biomass yield range in data/routes.json")
+    lo, hi = sorted(rng)
+    return (
+        balance({**route, "biomass_yield_g_per_g_h2": lo}, reference, biomass_kg),
+        balance({**route, "biomass_yield_g_per_g_h2": hi}, reference, biomass_kg),
+    )
